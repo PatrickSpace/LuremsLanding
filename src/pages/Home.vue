@@ -112,7 +112,7 @@ const reassuranceItems = [
 <template>
   <div class="overflow-x-hidden">
     <HeroVideo @request-access="scrollToWaitlist" />
-    <section class="relative z-10 bg-background py-10 lg:py-14">
+    <section data-analytics-section="audiences" class="relative z-10 bg-background py-10 lg:py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="relative z-30">
           <div
@@ -122,6 +122,7 @@ const reassuranceItems = [
               v-for="path in heroPaths"
               :key="path.title"
               :to="path.href"
+              :data-analytics-cta="path.tone === 'patient' ? 'audience_patient' : 'audience_psychologist'" data-analytics-placement="audiences"
               class="group flex items-center gap-4 p-5 sm:p-6 md:p-7 hover:bg-primary/5 transition-colors"
             >
               <div
@@ -157,7 +158,7 @@ const reassuranceItems = [
       </div>
     </section>
 
-    <section class="relative z-0 py-20 lg:py-24 bg-background">
+    <section data-analytics-section="patient_proposal" class="relative z-0 py-20 lg:py-24 bg-background">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12 mx-auto max-w-5xl text-center">
           <div class="mb-6">
@@ -206,7 +207,7 @@ const reassuranceItems = [
     </section>
 
     <section
-      id="como-funciona"
+      data-analytics-section="how_it_works" id="como-funciona"
       class="relative z-0 scroll-mt-24 py-24 bg-white"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -270,7 +271,7 @@ const reassuranceItems = [
     </section>
 
     <section
-      id="continuidad"
+      data-analytics-section="continuity" id="continuidad"
       aria-labelledby="continuity-title"
       class="continuity-section scroll-mt-24 bg-muted/30 section-glow py-12 lg:py-16"
     >
@@ -286,7 +287,7 @@ const reassuranceItems = [
             <p class="continuity-description text-base leading-[1.65] max-w-lg">
               Puede haber pausas, cambios y nuevas preguntas. Queremos que puedas conservar lo trabajado y retomarlo cuando lo necesites.
             </p>
-            <a href="#waitlist-section" class="continuity-cta mt-6 inline-flex min-h-16 w-full sm:w-auto sm:min-w-80 items-center justify-center gap-3 rounded-[20px] px-8 py-5 text-sm leading-[1.4] font-semibold transition-colors">
+            <a data-analytics-cta="continuity_access" data-analytics-placement="continuity" href="#waitlist-section" class="continuity-cta mt-6 inline-flex min-h-16 w-full sm:w-auto sm:min-w-80 items-center justify-center gap-3 rounded-[20px] px-8 py-5 text-sm leading-[1.4] font-semibold transition-colors">
               Solicitar acceso temprano
               <ArrowRight :size="20" :stroke-width="1.5" aria-hidden="true" class="shrink-0" />
             </a>
@@ -319,7 +320,7 @@ const reassuranceItems = [
 
     <DevelopmentStatusSection @open-waitlist="emit('open-waitlist')" />
 
-    <section id="preguntas" class="scroll-mt-24 py-24 lg:py-28 bg-background">
+    <section data-analytics-section="faq" id="preguntas" class="scroll-mt-24 py-24 lg:py-28 bg-background">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-14">
           <span
@@ -361,7 +362,7 @@ const reassuranceItems = [
       </div>
     </section>
 
-    <section class="bg-background py-16 lg:py-20">
+    <section data-analytics-section="brand" class="bg-background py-16 lg:py-20">
       <div
         class="mx-auto flex max-w-4xl flex-col items-center px-4 text-center sm:px-6 lg:px-8"
       >
@@ -375,7 +376,7 @@ const reassuranceItems = [
     </section>
 
     <section
-      id="waitlist-section"
+      data-analytics-section="waitlist" id="waitlist-section"
       class="relative py-24 lg:py-28 overflow-hidden"
     >
       <div

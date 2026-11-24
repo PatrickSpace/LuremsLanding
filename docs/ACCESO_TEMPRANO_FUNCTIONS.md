@@ -1,6 +1,8 @@
+> Actualización local, 21-11-2026: el transporte Gmail descrito en el historial fue sustituido por Graph con secreto de Entra. El trabajo de correo nuevo es v2; existen pausa/corte y recuperación programada. La transacción de registro y deduplicación se conservan. La migración privada del índice mantiene el fallback hasta comprobar cobertura. No se desplegó esta actualización. Operación vigente: [guía Graph](./ACTIVACION_CORREO_GRAPH.md).
+
 # Registro de acceso temprano mediante Functions
 
-Implementación local del 4 de noviembre de 2026, autorizada por el fundador en este chat: usar una función que valide y decida si insertar o devolver error. No se desplegó ni se consultó o migró producción. Solo corresponde a `LuremsLanding`, proyecto configurado `luremslanding`; no crea cuentas. Posteriormente se autorizó conectar la confirmación por correo del registro anticipado: la transacción crea un trabajo privado y `sendEarlyAccessEmail` lo procesa mediante Gmail. Falta configurar el secreto real y publicar; detalle en [correos de acceso temprano](./email/README.md).
+Implementación local del 4 de noviembre de 2026, autorizada por el fundador en este chat: usar una función que valide y decida si insertar o devolver error. No se desplegó ni se consultó o migró producción. Solo corresponde a `LuremsLanding`, proyecto configurado `luremslanding`; no crea cuentas. Posteriormente se autorizó conectar la confirmación por correo del registro anticipado: la transacción crea un trabajo privado y `sendEarlyAccessEmail` lo procesa mediante Microsoft Graph (actualización local del 21 de noviembre). Falta configurar el secreto real y publicar; detalle en [correos de acceso temprano](./email/README.md).
 
 ## Flujo y contrato
 
@@ -27,7 +29,7 @@ El commit también crea un único documento `leadEmails` con el mismo ID del lea
 
 El índice solo guarda versión, tipos y fecha, sin nombre/correo. El hash es una clave interna, no anonimización; permanece inaccesible al cliente. Las reglas deniegan cualquier lectura/escritura de cliente. Admin SDK usa los permisos IAM del servidor. Todo futuro escritor administrativo debe respetar esta operación o coordinar su índice.
 
-**Costo y límite:** sin migración ni campo normalizado en todos los documentos antiguos, reconocer variantes históricas exige recorrer la proyección de la colección cuando falta índice. El costo crece con el histórico; los intentos duplicados de un histórico sin índice repiten esa lectura, porque no escriben. Tras un registro válido, el índice evita el recorrido para ese correo. Para un volumen grande se puede encargar una preparación de índices autorizada por separado; no se ejecutó. Un timeout produce error técnico y ninguna confirmación falsa.
+**Costo y límite:** sin migración ni campo normalizado en todos los documentos antiguos, reconocer variantes históricas exige recorrer la proyección de la colección cuando falta índice. El costo crece con el histórico; los intentos duplicados de un histórico sin índice repiten esa lectura, porque no escriben. Tras un registro válido, el índice evita el recorrido para ese correo. Ya se prepara una migración privada paginada con pausa y verificación de cobertura; no se ejecutó en producción. Solo `mode=complete` después de esa comprobación retira el fallback del camino normal. Un timeout produce error técnico y ninguna confirmación falsa.
 
 ## Emuladores y pruebas
 
@@ -49,7 +51,7 @@ Requiere autorización de publicación y verificar proyecto efectivo del SDK, re
 Orden necesario para cerrar la ruta antigua sin una ventana de duplicados:
 
 1. Publicar las reglas que deniegan escritura directa; esperar a cerrar escrituras anteriores antes de admitir registros por la función. Los clientes antiguos recibirán error de permisos, sin éxito falso.
-2. Con el remitente y secreto Gmail configurados, publicar `functions:landing` con `submitLead` y `sendEarlyAccessEmail` en `luremslanding`; comprobar el registro, la confirmación por correo y el cierre de la ruta directa antes de exponer la nueva UI.
+2. Con el buzón/RBAC y el secreto de Entra configurados, seguir la guía Graph para publicar el índice compuesto y `submitLead`, `sendEarlyAccessEmail`, `recoverEarlyAccessEmails` con el envío apagado en `luremslanding`; comprobar el registro, la confirmación por correo y el cierre de la ruta directa antes de exponer la nueva UI.
 3. Publicar Hosting con el cliente callable y verificar ambos formularios. No combinar un backend nuevo activo con las reglas antiguas permisivas.
 
 No se incluyen comandos de despliegue en scripts de prueba o build. Ante reversión, mantener denegadas las escrituras directas; una versión antigua con `addDoc` dejaría de registrar. Las instancias están limitadas a tres y CORS a dominios de la landing y localhost; esto no constituye límite por visitante ni protección completa contra bots. No se configuraron CAPTCHA ni App Check nuevos.

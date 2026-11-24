@@ -193,7 +193,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section ref="hero" class="video-hero" aria-labelledby="hero-title">
+  <section data-analytics-section="hero" ref="hero" class="video-hero" aria-labelledby="hero-title">
     <video
       v-for="(sceneIndex, index) in slots"
       :key="index"
@@ -228,16 +228,16 @@ onUnmounted(() => {
           organizar tu terapia y reconocer tus avances, dentro y fuera de cada sesión.
         </p>
         <div class="video-hero__actions">
-          <button class="video-hero__primary" @click="emit('request-access')">
+          <button data-analytics-cta="hero_access" data-analytics-placement="hero" class="video-hero__primary" @click="emit('request-access')">
             Solicitar acceso temprano <ArrowRight :size="19" />
           </button>
-          <RouterLink to="/#como-funciona" class="video-hero__secondary">Ver cómo funciona <ArrowRight :size="17" /></RouterLink>
+          <RouterLink to="/#como-funciona" data-analytics-cta="hero_how" data-analytics-placement="hero" class="video-hero__secondary">Ver cómo funciona <ArrowRight :size="17" /></RouterLink>
         </div>
         <p class="video-hero__note">Un primer paso, a tu ritmo.</p>
       </div>
 
       <div class="video-hero__footer">
-        <RouterLink to="/#como-funciona" class="video-hero__discover"><ArrowDown :size="17" /> Descubre tu próximo paso</RouterLink>
+        <RouterLink to="/#como-funciona" data-analytics-cta="hero_discover" data-analytics-placement="hero" class="video-hero__discover"><ArrowDown :size="17" /> Descubre tu próximo paso</RouterLink>
         <p class="video-hero__signature"><HeartHandshake :size="20" /> Claridad en tu camino terapéutico</p>
         <button class="video-hero__playback" :aria-label="playing ? 'Pausar secuencia de fondo' : 'Reproducir secuencia de fondo'" @click="togglePlayback">
           <Pause v-if="playing" :size="15" /><Play v-else :size="15" />

@@ -17,8 +17,8 @@ const router = createRouter({
   },
 });
 
-router.afterEach((to) => {
-  trackPageView(to);
+router.afterEach((to, _from, failure) => {
+  if (!failure) trackPageView(to);
 });
 
 export default router;

@@ -23,7 +23,7 @@ function handleSubmitted() {
 <template>
   <Teleport to="body">
     <Transition name="modal">
-      <div v-if="open" class="fixed inset-0 z-[100] flex items-center justify-center px-4 py-8">
+      <div v-if="open" data-analytics-modal class="fixed inset-0 z-[100] flex items-center justify-center px-4 py-8">
         <button class="absolute inset-0 bg-foreground/40 backdrop-blur-sm" aria-label="Cerrar modal" @click="emit('update:open', false)" />
         <div class="relative w-full max-w-[440px] overflow-hidden rounded-3xl bg-card shadow-2xl border border-card-border">
           <button class="absolute right-4 top-4 z-10 p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all" aria-label="Cerrar" @click="emit('update:open', false)">

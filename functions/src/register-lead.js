@@ -8,6 +8,8 @@ export async function registerLead(db, lead) {
   const leadRef = db.collection("leads").doc();
 
   return db.runTransaction(async transaction => {
+    const control = await transaction.get(db.collection("leadSystem").doc("indexMigration"));
+    if (control.data()?.mode === "paused") throw Object.assign(new Error("Registration paused"), {code: 14});
     const index = await transaction.get(indexRef);
     const types = new Set();
 
@@ -20,10 +22,10 @@ export async function registerLead(db, lead) {
         throw new Error("Invalid registration index");
       }
       data.types.forEach(type => types.add(type));
-    } else {
+    } else if (control.data()?.mode !== "complete") {
       // No production migration: recognize random-ID legacy records, including
       // non-normalized emails. Only email/type are read; old documents stay intact.
-      // This scan occurs only until an index is created by a successful registration.
+      // Retained until a paused, paginated coverage verification enables the cutoff.
       const legacy = await transaction.get(db.collection("leads").select("email", "tipoUsuario"));
       for (const document of legacy.docs) {
         const data = document.data();
@@ -42,7 +44,8 @@ export async function registerLead(db, lead) {
     transaction.create(leadRef, { ...lead, createdAt: FieldValue.serverTimestamp() });
     // One private email job per confirmed lead, committed together with it.
     transaction.create(db.collection("leadEmails").doc(leadRef.id), {
-      leadId: leadRef.id, version: 1, status: "pending", attempts: 0,
+      leadId: leadRef.id, version: 2, status: "pending", attempts: 0,
+      recoverAt: FieldValue.serverTimestamp(),
       createdAt: FieldValue.serverTimestamp(),
     });
     // Reading and writing this same document serializes registrations for an email

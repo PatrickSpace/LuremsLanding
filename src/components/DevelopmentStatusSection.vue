@@ -5,7 +5,7 @@ const emit = defineEmits(["open-waitlist"]);
 </script>
 
 <template>
-  <section id="donde-estamos-hoy" class="development-section" aria-labelledby="development-status-title">
+  <section data-analytics-section="development" id="donde-estamos-hoy" class="development-section" aria-labelledby="development-status-title">
     <div class="development-panel">
       <div>
         <p class="eyebrow">Dónde estamos hoy</p>
@@ -13,17 +13,17 @@ const emit = defineEmits(["open-waitlist"]);
         <p class="description">La plataforma todavía no está disponible. Apúntate gratis a la lista de acceso temprano y te avisaremos cuando abramos el acceso.</p>
         <p class="note">Aún no tenemos una fecha de lanzamiento.</p>
       </div>
-      <button type="button" class="development-cta" @click="emit('open-waitlist')">
+      <button data-analytics-cta="development_access" data-analytics-placement="development" type="button" class="development-cta" @click="emit('open-waitlist')">
         Quiero recibir el aviso
         <ArrowRight :size="16" :stroke-width="1.5" aria-hidden="true" />
       </button>
       <div class="development-contact" role="group" aria-label="Contacto">
         <p>¿Tienes alguna pregunta?</p>
-        <a href="mailto:jplosta01@gmail.com">
+        <a data-analytics-contact="email" data-analytics-placement="development" href="mailto:jplosta01@gmail.com">
           <Mail :size="20" :stroke-width="1.5" aria-hidden="true" />
           <span>jplosta01@gmail.com</span>
         </a>
-        <a href="https://wa.me/51994875357" target="_blank" rel="noopener noreferrer">
+        <a data-analytics-contact="whatsapp" data-analytics-placement="development" href="https://wa.me/51994875357" target="_blank" rel="noopener noreferrer">
           <MessageCircle :size="20" :stroke-width="1.5" aria-hidden="true" />
           <span>WhatsApp · +51 994 875 357</span>
         </a>

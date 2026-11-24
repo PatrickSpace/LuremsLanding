@@ -1,0 +1,17 @@
+Hola, {{NOMBRE}}.
+
+Gracias por acompañarnos desde el inicio.
+
+Tu registro anticipado quedó confirmado. Gracias por compartir tu interés en el proyecto Lurems.
+
+Te avisaremos cuando la app esté lista.
+Recibirás un correo con los siguientes pasos para acceder a Lurems. Por ahora, no necesitas hacer nada más.
+
+Estamos preparando una plataforma para conectar pacientes y psicólogos y organizar el proceso terapéutico. Nos alegra contar con tu interés en esta primera etapa.
+
+Conoce el proyecto: https://lurems.lat/
+
+Equipo Lurems
+Claridad en tu camino terapéutico
+
+Recibes este mensaje porque te inscribiste en la lista de acceso temprano de Lurems por tu interés en el proyecto. Si no solicitaste este registro, responde a este correo para avisarnos.

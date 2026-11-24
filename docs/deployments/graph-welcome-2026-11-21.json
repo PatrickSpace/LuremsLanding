@@ -1,0 +1,231 @@
+{
+  "projectId": "luremslanding",
+  "recordedAt": "2026-11-22T01:34:04.014398+00:00",
+  "authorization": "User requested deployment and real tests in this chat",
+  "firestoreIndexes": {
+    "deployed": true,
+    "collectionGroup": "leadEmails",
+    "fields": [
+      "version",
+      "createdAt",
+      "recoverAt"
+    ],
+    "confirmedByFirebaseCLI": true
+  },
+  "mailbox": {
+    "address": "contacto@lurems.lat",
+    "type": "SharedMailbox",
+    "userIdConfirmed": true,
+    "verifiedIn": "Exchange admin center"
+  },
+  "workers": {
+    "deployed": true,
+    "enabled": true,
+    "functions": [
+      "submitLead",
+      "sendEarlyAccessEmail",
+      "recoverEarlyAccessEmails"
+    ],
+    "runtime": "nodejs22",
+    "region": "us-central1",
+    "testRecipientFilterUpdate": "removed_and_live_verified",
+    "allThreeStates": "ACTIVE",
+    "secretVersion": "1",
+    "activationTime": "2026-11-22T01:34:04Z",
+    "generalActivationConfirmed": true,
+    "liveVerified": [
+      {
+        "id": "recoverEarlyAccessEmails",
+        "state": "ACTIVE",
+        "enabled": true,
+        "testFilterActive": false,
+        "activationTime": "2026-11-22T01:34:04Z",
+        "secretVersion": "1"
+      },
+      {
+        "id": "sendEarlyAccessEmail",
+        "state": "ACTIVE",
+        "enabled": true,
+        "testFilterActive": false,
+        "activationTime": "2026-11-22T01:34:04Z",
+        "secretVersion": "1"
+      }
+    ]
+  },
+  "realMessagesSent": 4,
+  "pending": [
+    "User verify receipt at contacto@lurems.lat",
+    "Record exact secret expiration and rotation owner",
+    "Historical index migration not executed"
+  ],
+  "testScenarios": [
+    "patient",
+    "psychologist",
+    "interested_non_psychologist"
+  ],
+  "dnsReadOnly": {
+    "spfMicrosoftPresent": true,
+    "dmarcTxtFound": false,
+    "selector1DkimCnameFound": false,
+    "selector2DkimCnameFound": false,
+    "modified": false
+  },
+  "temporaryMailboxes": {
+    "provider": "mail.tm",
+    "prepared": 3,
+    "scenarios": [
+      "patient",
+      "psychologist",
+      "interested_non_psychologist"
+    ],
+    "credentialsStoredInIgnoredPrivateFile": true,
+    "realMessagesSent": 3
+  },
+  "localExchangeTools": {
+    "powershell": "7.4.22",
+    "ExchangeOnlineManagement": "3.9.2",
+    "installedWithinIgnoredOutput": true
+  },
+  "entraApplication": {
+    "name": "LuremsLanding - Bienvenida Graph",
+    "registered": true,
+    "registeredByUser": true,
+    "singleTenantVerified": true,
+    "servicePrincipalIdentified": true,
+    "clientSecretConfigured": true,
+    "apiPermissionsObserved": [
+      "Microsoft Graph / User.Read / Delegated / no admin consent shown"
+    ],
+    "broadApplicationMailSendConfigured": false
+  },
+  "exchangeAuthentication": {
+    "deviceCodeFlow": "blocked_by_security_defaults_530035",
+    "interactiveInitialFailure": "missing_tenant_90019",
+    "interactiveTenantSpecificWithChromeSSO": "authenticated",
+    "securityPoliciesModified": false,
+    "localSessionDisconnected": true
+  },
+  "firebaseSecret": {
+    "name": "EARLY_ACCESS_CLIENT_SECRET",
+    "enabledVersions": [
+      "1"
+    ],
+    "metadataVerified": true,
+    "valueReadOrPrinted": false
+  },
+  "deploymentRetry": {
+    "initialTriggerFailure": "Eventarc service agent permissions propagation",
+    "triggerRetrySucceeded": true
+  },
+  "exchangeRbac": {
+    "principalCreated": true,
+    "scopeCreated": true,
+    "scopeMailboxCount": 1,
+    "applicationMailSendAssigned": true,
+    "organizationCustomizationEnabled": true,
+    "operatorDirectOrganizationManagementMember": false,
+    "organizationManagementApplicationDelegatingRoles": 25,
+    "temporaryOperatorMembershipApproval": "explicit_user_ok_in_chat",
+    "temporaryOperatorMembershipAdded": true,
+    "temporaryOperatorMembershipRemoved": true,
+    "permissionPropagation": "assignment_and_scope_tests_passed",
+    "allowedMailboxInScope": true,
+    "excludedMailboxInScope": false,
+    "temporaryOperatorMembershipRemoval": "verified_member_absent"
+  },
+  "verification": {
+    "serverDemoTestsPassed": 27,
+    "buildPassed": true,
+    "frontendBoundariesPassed": true,
+    "realMessagesSent": 4,
+    "realReceived": 3,
+    "realScenarios": [
+      {
+        "scenario": "patient",
+        "registration": {
+          "httpStatus": 200,
+          "status": "created"
+        },
+        "worker": {
+          "status": "accepted",
+          "errorCode": null,
+          "attempts": 1
+        },
+        "inbox": {
+          "received": true,
+          "senderMatches": true,
+          "htmlAndTextVerified": true,
+          "multipartAlternative": true,
+          "replyTo": true,
+          "spfPass": true,
+          "dkimPass": true,
+          "dmarcPass": true
+        },
+        "duplicateRejected": true
+      },
+      {
+        "scenario": "psychologist",
+        "registration": {
+          "httpStatus": 200,
+          "status": "created"
+        },
+        "worker": {
+          "status": "accepted",
+          "errorCode": null,
+          "attempts": 1
+        },
+        "inbox": {
+          "received": true,
+          "senderMatches": true,
+          "htmlAndTextVerified": true,
+          "multipartAlternative": true,
+          "replyTo": true,
+          "spfPass": true,
+          "dkimPass": true,
+          "dmarcPass": true
+        },
+        "duplicateRejected": true
+      },
+      {
+        "scenario": "interested_non_psychologist",
+        "registration": {
+          "httpStatus": 200,
+          "status": "created"
+        },
+        "worker": {
+          "status": "accepted",
+          "errorCode": null,
+          "attempts": 1
+        },
+        "inbox": {
+          "received": true,
+          "senderMatches": true,
+          "htmlAndTextVerified": true,
+          "multipartAlternative": true,
+          "replyTo": true,
+          "spfPass": true,
+          "dkimPass": true,
+          "dmarcPass": true
+        },
+        "duplicateRejected": true
+      }
+    ],
+    "contactTest": {
+      "registration": "created",
+      "worker": {
+        "status": "accepted",
+        "errorCode": null,
+        "attempts": 1
+      },
+      "receipt": "user_verification_required"
+    },
+    "realTestsFinishedAt": "2026-11-22T08:00:07.605Z",
+    "finalV2StatusCounts": {
+      "accepted": 4,
+      "pending": 0,
+      "failed": 0,
+      "needs_review": 0
+    }
+  },
+  "updatedAt": "2026-11-22T10:46:44.564273+00:00"
+}

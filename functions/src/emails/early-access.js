@@ -1,4 +1,14 @@
+const neutralProfile = "No soy psicólogo pero me interesa el proyecto";
 const variants = {
+  Interesado: {
+    label: "Acceso temprano · Lurems",
+    subject: "Ya estás en la lista de acceso temprano de Lurems",
+    preheader: "Tu interés en el proyecto quedó registrado. Te avisaremos cuando Lurems esté lista.",
+    title: "Gracias por acompañarnos desde el inicio.",
+    introduction: "Tu registro anticipado quedó confirmado. Gracias por compartir tu interés en el proyecto Lurems.",
+    closing: "Estamos preparando una plataforma para conectar pacientes y psicólogos y organizar el proceso terapéutico. Nos alegra contar con tu interés en esta primera etapa.",
+    primary: "#45A99A", dark: "#1A3A38", light: "#C8EDE8", subtle: "#EFF9F7",
+  },
   Paciente: {
     label: "Acceso temprano · Pacientes",
     subject: "Ya estás en la lista de acceso temprano de Lurems",
@@ -23,15 +33,16 @@ export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[character]);
 }
 
-export function renderEarlyAccessEmail({nombre, tipoUsuario}, {logoUrl = "https://lurems.lat/brand/lurems-logo-principal-transparent.png"} = {}) {
+export function renderEarlyAccessEmail({nombre, tipoUsuario, perfilPsicologo}, {logoUrl = "https://lurems.lat/brand/lurems-logo-principal-transparent.png"} = {}) {
   if (!Object.hasOwn(variants, tipoUsuario)) throw new Error("Unsupported early access email type");
-  const variant = variants[tipoUsuario];
+  const neutral = tipoUsuario === "Psicólogo" && perfilPsicologo === neutralProfile;
+  const variant = variants[neutral ? "Interesado" : tipoUsuario];
   const logo = new URL(logoUrl);
   if (logo.protocol !== "https:" && !(logo.protocol === "http:" && ["localhost", "127.0.0.1"].includes(logo.hostname))) throw new Error("Invalid logo URL");
   const greeting = nombre?.trim() ? `Hola, ${nombre.trim()}.` : "Hola.";
   const notification = "Te avisaremos cuando la app esté lista.";
   const next = "Recibirás un correo con los siguientes pasos para acceder a Lurems. Por ahora, no necesitas hacer nada más.";
-  const footer = `Recibes este mensaje porque te inscribiste en la lista de acceso temprano de Lurems como ${tipoUsuario.toLowerCase()}. Si no solicitaste este registro, responde a este correo para avisarnos.`;
+  const footer = `Recibes este mensaje porque te inscribiste en la lista de acceso temprano de Lurems ${neutral ? "por tu interés en el proyecto" : `como ${tipoUsuario.toLowerCase()}`}. Si no solicitaste este registro, responde a este correo para avisarnos.`;
   const text = `${greeting}\n\n${variant.title}\n\n${variant.introduction}\n\n${notification}\n${next}\n\n${variant.closing}\n\nConoce el proyecto: https://lurems.lat/\n\nEquipo Lurems\nClaridad en tu camino terapéutico\n\n${footer}\n`;
   const html = `<!doctype html>
 <html lang="es" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word">

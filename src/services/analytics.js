@@ -1,50 +1,33 @@
-import { initializeAnalytics, isSupported, logEvent } from "firebase/analytics";
-import { firebaseApp } from "./firebase.js";
+import { initializeAnalytics, isSupported, logEvent } from 'firebase/analytics';
+import { firebaseApp } from './firebase.js';
+import { allowedHosts, eventParams, sanitizedLocation, sanitizedReferrer, pageTitle } from './analytics-contract.js';
 
-const analyticsAllowedHosts = [
-  "lurems.lat",
-  "www.lurems.lat",
-  "luremslanding.web.app",
-  "luremslanding.firebaseapp.com",
-];
-
-// Una única inicialización compartida: cada llamada conserva su evento mientras espera.
-// Router es dueño de page_view; se evita el evento automático adicional del SDK.
-const analyticsPromise =
-  import.meta.env.PROD &&
-  typeof window !== "undefined" &&
-  analyticsAllowedHosts.includes(window.location.hostname)
-    ? isSupported()
-        .then((supported) => supported
-          ? initializeAnalytics(firebaseApp, { config: { send_page_view: false } })
-          : null)
-        .catch(() => null)
-    : Promise.resolve(null);
-
-function cleanParams(params) {
-  return Object.fromEntries(
-    Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== ""),
-  );
+function context() {
+  return {page_location: sanitizedLocation(window.location.href), page_path: '/', page_title: pageTitle,
+    page_referrer: sanitizedReferrer(document.referrer)};
 }
+// A single initialization and owner of manual page_view. Enhanced Measurement must
+// also have automatic history/form/link collection disabled in the existing stream.
+const analyticsPromise = import.meta.env.PROD && typeof window !== 'undefined' && allowedHosts.includes(window.location.hostname)
+  ? isSupported().then(supported => supported ? initializeAnalytics(firebaseApp, {config: {
+    send_page_view: false, ...context(), allow_google_signals: false, allow_ad_personalization_signals: false,
+  }}) : null).catch(() => null) : Promise.resolve(null);
 
 export async function trackEvent(name, params = {}) {
   try {
+    const clean = eventParams(name, params);
+    if (!clean) return;
+    // Capture safe context at the action, before a possible async navigation.
+    const page = context();
     const analytics = await analyticsPromise;
-    if (!analytics) return;
-
-    logEvent(analytics, name, cleanParams(params));
-  } catch {
-    // Analytics should never block the landing experience.
-  }
+    if (analytics) logEvent(analytics, name, {...page, ...clean});
+  } catch { /* Analytics never blocks the landing or changes registration results. */ }
 }
-
+let previousPath;
 export function trackPageView(route) {
-  const pagePath = route?.fullPath || window.location.pathname + window.location.hash;
-  const pageLocation = new URL(pagePath, window.location.origin).href;
-
-  trackEvent("page_view", {
-    page_location: pageLocation,
-    page_path: pagePath,
-    page_title: document.title,
-  });
+  // Query/fragment changes are attribution/navigation, not a new page.
+  const path = route?.path || window.location.pathname;
+  if (path === previousPath) return;
+  previousPath = path;
+  void trackEvent('page_view');
 }

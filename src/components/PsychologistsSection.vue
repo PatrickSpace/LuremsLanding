@@ -27,13 +27,13 @@ const features = [
 </script>
 
 <template>
-  <section id="para-psicologos" class="psychologists-section" aria-labelledby="professional-title">
+  <section data-analytics-section="psychologists" id="para-psicologos" class="psychologists-section" aria-labelledby="professional-title">
     <div class="professional-grid">
       <div class="professional-summary">
         <p class="eyebrow">Para psicólogos</p>
         <h2 id="professional-title"><span>Más pacientes.</span> <span class="emphasis">Menos pendientes.</span></h2>
         <p class="intro">Estamos creando Lurems para ayudarte a conseguir pacientes, automatizar tu consulta y acompañar cada proceso con recursos personalizados.</p>
-        <button type="button" class="professional-cta" aria-describedby="psychologists-access-note" @click="emit('open-waitlist', 'Psicólogo')">
+        <button data-analytics-cta="professional_access" data-analytics-placement="psychologists" type="button" class="professional-cta" aria-describedby="psychologists-access-note" @click="emit('open-waitlist', 'Psicólogo')">
           Quiero sumarme como psicólogo
           <ArrowRight :size="16" :stroke-width="1.5" aria-hidden="true" />
         </button>

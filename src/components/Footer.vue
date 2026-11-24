@@ -1,4 +1,5 @@
 <script setup>
+import { navigationCta } from "../services/analytics-contract.js";
 import { ArrowUpRight } from "lucide-vue-next";
 
 const emit = defineEmits(["open-waitlist"]);
@@ -16,7 +17,7 @@ const companyLinks = [
 </script>
 
 <template>
-  <footer class="relative overflow-hidden">
+  <footer data-analytics-section="footer" class="relative overflow-hidden">
     <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
     <div class="bg-[#0E2422] text-white/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-10">
@@ -28,10 +29,10 @@ const companyLinks = [
               <p class="text-white/60 max-w-md">Estamos creando Lurems para acompañar la búsqueda de atención y la organización del proceso, junto a pacientes y psicólogos.</p>
             </div>
             <div class="flex flex-col sm:flex-row gap-3">
-              <button class="px-7 py-3.5 rounded-full bg-white text-primary font-semibold hover:bg-white/90 transition-all shadow-lg shadow-black/20" @click="emit('open-waitlist', 'Paciente')">
+              <button data-analytics-cta="footer_patient" data-analytics-placement="footer" class="px-7 py-3.5 rounded-full bg-white text-primary font-semibold hover:bg-white/90 transition-all shadow-lg shadow-black/20" @click="emit('open-waitlist', 'Paciente')">
                 Quiero recibir el aviso
               </button>
-              <button class="px-7 py-3.5 rounded-full bg-white/10 text-white font-semibold border border-white/20 hover:bg-white/20 transition-all" @click="emit('open-waitlist', 'Psicólogo')">
+              <button data-analytics-cta="footer_psychologist" data-analytics-placement="footer" class="px-7 py-3.5 rounded-full bg-white/10 text-white font-semibold border border-white/20 hover:bg-white/20 transition-all" @click="emit('open-waitlist', 'Psicólogo')">
                 Quiero recibir novedades como psicólogo
               </button>
             </div>
@@ -45,9 +46,9 @@ const companyLinks = [
               La plataforma está en desarrollo. Hoy puedes apuntarte a la lista de acceso temprano.
             </p>
             <div class="flex gap-2.5">
-              <a href="https://linkedin.com/company/lurems" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">in</a>
-              <a href="https://instagram.com/lurems" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">ig</a>
-              <a href="https://twitter.com/lurems" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">x</a>
+              <a data-analytics-contact="linkedin" data-analytics-placement="footer" href="https://linkedin.com/company/lurems" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">in</a>
+              <a data-analytics-contact="instagram" data-analytics-placement="footer" href="https://instagram.com/lurems" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">ig</a>
+              <a data-analytics-contact="twitter" data-analytics-placement="footer" href="https://twitter.com/lurems" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">x</a>
             </div>
           </div>
 
@@ -55,7 +56,7 @@ const companyLinks = [
             <h4 class="font-semibold text-white text-xs uppercase tracking-[0.15em] mb-5">Producto</h4>
             <ul class="space-y-3.5">
               <li v-for="link in productLinks" :key="link.href">
-                <RouterLink :to="link.href" class="text-sm text-white/50 hover:text-primary transition-colors cursor-pointer inline-flex items-center gap-1 group">
+                <RouterLink :to="link.href" :data-analytics-cta="navigationCta(link.href, true)" data-analytics-placement="footer" class="text-sm text-white/50 hover:text-primary transition-colors cursor-pointer inline-flex items-center gap-1 group">
                   {{ link.label }}
                   <ArrowUpRight :size="12" class="opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
                 </RouterLink>
@@ -67,7 +68,7 @@ const companyLinks = [
             <h4 class="font-semibold text-white text-xs uppercase tracking-[0.15em] mb-5">Empresa</h4>
             <ul class="space-y-3.5">
               <li v-for="link in companyLinks" :key="link.href">
-                <RouterLink :to="link.href" class="text-sm text-white/50 hover:text-primary transition-colors cursor-pointer inline-flex items-center gap-1 group">
+                <RouterLink :to="link.href" :data-analytics-cta="navigationCta(link.href, true)" data-analytics-placement="footer" class="text-sm text-white/50 hover:text-primary transition-colors cursor-pointer inline-flex items-center gap-1 group">
                   {{ link.label }}
                   <ArrowUpRight :size="12" class="opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
                 </RouterLink>

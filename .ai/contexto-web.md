@@ -6,7 +6,7 @@ Revisión local: **4 de noviembre de 2026**. Este archivo orienta el trabajo; [C
 
 Esta web es la presencia pública principal de Lurems. El encargo del fundador prioriza identidad de marca, calidad visual, claridad en móviles, comunicación que genere confianza y conversión hacia acciones definidas para el negocio.
 
-La acción implementada actualmente es **solicitar acceso temprano**, con segmentación paciente/psicólogo y guardado de leads. No crea una cuenta, reserva una sesión ni envía por sí sola un correo. El fundador decide futuras acciones de conversión y su prioridad.
+La acción implementada actualmente es **solicitar acceso temprano**, con segmentación paciente/psicólogo y guardado de leads. No crea una cuenta ni reserva una sesión. La integración posterior de bienvenida automática Microsoft Graph está desplegada y cuenta con recepción real de las tres variantes verificada el 22 de noviembre de 2026; consultar el estado operativo en `docs/deployments/graph-welcome-2026-11-21.json`. El fundador decide futuras acciones de conversión y su prioridad.
 
 La plataforma para pacientes y psicólogos es otro sistema. Presentar sus herramientas con el estado confirmado en las fuentes pertinentes; no convertir una propuesta futura en una función disponible en la web. Tampoco trasladar automáticamente a la landing funciones, políticas o garantías encontradas en la app.
 
@@ -43,3 +43,6 @@ Para la web se contrastaron [README](../README.md), [package.json](../package.js
 Para identificar la app se leyeron, en la copia vecina, `README.md`, `package.json`, `functions/package.json`, `.firebaserc`, `firebase.json`, `vite.config.js` y `src/utils/emailVerification.js`, además de su remoto Git. Esa copia no es un requisito para utilizar esta organización. Si no está disponible en otro entorno, conserva esta identificación como antecedente fechado y vuelve a contrastarla antes de una tarea entre sistemas.
 
 Pendientes solo si el próximo encargo los necesita: confirmar despliegues efectivos, enlaces públicos entre sistemas, estado en Search Console y decisiones comerciales aún abiertas. No bloquean tareas documentales de esta web ni autorizan una auditoría o cambios en la app.
+
+
+Actualización Analytics — 24 de noviembre de 2026: instrumentación de once eventos y pruebas con emuladores demo completadas. Publicación aislada de Hosting autorizada y verificada, versión `f13b4556961e3608` (37 archivos coincidentes). Propiedad/flujo existentes verificados, configuración e informes guardados; ocho eventos no conversores recibidos en DebugView y una vista tras anclas. Sin conversiones sintéticas ni registros reales de esta prueba. Ver [Analytics GA4](../docs/ANALYTICS_GA4.md). El resumen por sesiones cuenta etapas observadas y separa inline/modal; Firestore sigue siendo la fuente de verdad de las inscripciones. Sin modificaciones del correo ni monitoreo externo.

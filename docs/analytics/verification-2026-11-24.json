@@ -1,0 +1,258 @@
+{
+  "date": "2026-11-24",
+  "role": "desarrollador",
+  "project": "luremslanding",
+  "domain": "https://lurems.lat/",
+  "frontendPublished": true,
+  "ga4": {
+    "account": "400191536",
+    "property": "548214540",
+    "stream": "15368146819",
+    "measurementId": "G-QMZX3LCBKM",
+    "firebaseLinkVerified": true,
+    "buildConfigurationMatched": true,
+    "streamUrl": "https://lurems.lat",
+    "timeZone": "America/Lima",
+    "eventRetentionMonths": 14,
+    "userRetentionMonths": 14,
+    "enhancedMeasurementEnabled": false,
+    "enhancedMeasurementChanged": false,
+    "keyEvent": {
+      "name": "generate_lead",
+      "counting": "once_per_event",
+      "defaultMonetaryValue": null
+    },
+    "eventDimensions": [
+      "origen_formulario",
+      "tipo_usuario",
+      "perfil_psicologo",
+      "section_id",
+      "cta_id",
+      "placement",
+      "target",
+      "error_type",
+      "error_code",
+      "error_fields",
+      "contact_type"
+    ],
+    "explorationUrl": "https://analytics.google.com/analytics/web/#/analysis/a400191536p548214540/edit/_BqUCJpwR-OIozSfZ5rzvw",
+    "reports": [
+      {
+        "name": "Eventos por dispositivo",
+        "rows": [
+          "Nombre del evento"
+        ],
+        "columns": [
+          "Categoría de dispositivo"
+        ],
+        "metrics": [
+          "Usuarios activos",
+          "Número de eventos",
+          "Sesiones"
+        ],
+        "eventFilter": null,
+        "streamFilter": "15368146819"
+      },
+      {
+        "name": "Fuentes y campañas",
+        "rows": [
+          "Fuente/medio de la sesión"
+        ],
+        "columns": [
+          "Campaña de la sesión"
+        ],
+        "metrics": [
+          "Usuarios activos",
+          "Número de eventos",
+          "Sesiones"
+        ],
+        "eventFilter": null,
+        "streamFilter": "15368146819"
+      },
+      {
+        "name": "CTA y ubicación",
+        "rows": [
+          "CTA"
+        ],
+        "columns": [
+          "Ubicación"
+        ],
+        "metrics": [
+          "Número de eventos",
+          "Sesiones"
+        ],
+        "eventFilter": "cta_click",
+        "streamFilter": "15368146819"
+      },
+      {
+        "name": "Errores por formulario",
+        "rows": [
+          "Clase de error",
+          "Código de error"
+        ],
+        "columns": [
+          "Origen del formulario"
+        ],
+        "metrics": [
+          "Número de eventos",
+          "Sesiones"
+        ],
+        "eventFilter": "lead_form_error",
+        "streamFilter": "15368146819"
+      },
+      {
+        "name": "Embudo por sesiones · etapas",
+        "rows": [
+          "Origen del formulario"
+        ],
+        "columns": [
+          "Nombre del evento"
+        ],
+        "metrics": [
+          "Sesiones"
+        ],
+        "eventFilter": "^(lead_form_view|lead_form_start|lead_form_submit|generate_lead)$",
+        "streamFilter": "15368146819"
+      },
+      {
+        "name": "Registros observados",
+        "rows": [
+          "Tipo de usuario"
+        ],
+        "columns": [
+          "Origen del formulario"
+        ],
+        "metrics": [
+          "Número de eventos",
+          "Sesiones"
+        ],
+        "eventFilter": "generate_lead",
+        "streamFilter": "15368146819"
+      },
+      {
+        "name": "Secciones vistas",
+        "rows": [
+          "Sección"
+        ],
+        "columns": [],
+        "metrics": [
+          "Número de eventos",
+          "Sesiones"
+        ],
+        "eventFilter": "section_view",
+        "streamFilter": "15368146819"
+      },
+      {
+        "name": "Contacto y redes",
+        "rows": [
+          "Tipo de contacto"
+        ],
+        "columns": [
+          "Ubicación"
+        ],
+        "metrics": [
+          "Número de eventos",
+          "Sesiones"
+        ],
+        "eventFilter": "contact_click",
+        "streamFilter": "15368146819"
+      },
+      {
+        "name": "Campañas convertidas",
+        "rows": [
+          "Fuente/medio de la sesión"
+        ],
+        "columns": [
+          "Campaña de la sesión"
+        ],
+        "metrics": [
+          "Número de eventos",
+          "Sesiones"
+        ],
+        "eventFilter": "generate_lead",
+        "streamFilter": "15368146819"
+      }
+    ],
+    "savedReportsReloadVerified": true,
+    "sessionFunnel": "open_stage_session_counts_not_closed_sequence",
+    "debugView": {
+      "accessible": true,
+      "newNonConversionIntegrationVerified": true,
+      "eventsReceived": [
+        "page_view",
+        "section_view",
+        "cta_click",
+        "open_lead_form",
+        "lead_form_view",
+        "lead_form_start",
+        "lead_form_error",
+        "select_user_type"
+      ],
+      "pageViewsAfterAnchorNavigationBeforeAuxiliaryDocument": 1,
+      "generateLeadObserved": false,
+      "leadFormSubmitObserved": false,
+      "tagCount": 1,
+      "tagId": "G-QMZX3LCBKM",
+      "inlineOriginVerified": "home-inline",
+      "validationClassificationVerified": {
+        "error_type": "validation",
+        "error_code": "invalid_fields",
+        "error_fields": "nombre,email"
+      },
+      "campaignUrlSanitized": true,
+      "temporaryDiagnosticSessionStopped": true
+    }
+  },
+  "checks": {
+    "unitTestsPassed": 16,
+    "browserWidths": [
+      375,
+      390,
+      1280,
+      1440
+    ],
+    "eventsCapturedPerFullCase": [
+      22,
+      22,
+      22,
+      22
+    ],
+    "blockedAnalyticsRegistrationSucceeded": true,
+    "technicalErrorNoConversion": true,
+    "contactChannelsVerified": 5,
+    "stylesTextClassesUnchangedComponents": 9,
+    "backendAndGraphPreserved": true,
+    "realLeadsCreated": 0,
+    "realEmailsSent": 0,
+    "syntheticConversionsSentToGA4": 0,
+    "workspaceBuildPassed": true,
+    "isolatedBuildPassed": true,
+    "productionWidths": [
+      375,
+      390,
+      1280,
+      1440
+    ],
+    "productionPageViewAfterAnchors": 1,
+    "productionRegistrationSubmitted": false
+  },
+  "pending": [
+    "Allow standard GA4 report processing",
+    "Conversion event verified with emulators only; no synthetic production conversion",
+    "Monitor real observed registrations against administrative Firestore counts"
+  ],
+  "evidence": {
+    "local": "output/analytics/",
+    "contract": "docs/ANALYTICS_GA4.md"
+  },
+  "hosting": {
+    "site": "luremslanding",
+    "version": "f13b4556961e3608",
+    "releaseTime": "2026-11-24T15:24:33.516Z",
+    "onlyHostingDeployed": true,
+    "domain": "https://lurems.lat/",
+    "filesMatchingApprovedArtifact": 37,
+    "otherProductsDeployed": false,
+    "explicitAuthorization": "User approved isolated Analytics Hosting deployment in this chat"
+  }
+}

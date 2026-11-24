@@ -4,16 +4,22 @@ import Navbar from "./components/Navbar.vue";
 import Footer from "./components/Footer.vue";
 import WaitlistModal from "./components/WaitlistModal.vue";
 import { trackEvent } from "./services/analytics.js";
+import { consumeModalPlacement, useLandingAnalytics } from "./composables/useLandingAnalytics.js";
+
+useLandingAnalytics();
 
 const modalOpen = ref(false);
 const defaultType = ref("Paciente");
 
 function openWaitlist(type = "Paciente") {
+  const wasOpen = modalOpen.value;
   defaultType.value = type;
   modalOpen.value = true;
+  if (wasOpen) return;
   trackEvent("open_lead_form", {
     tipo_usuario: type,
-    page_path: window.location.pathname + window.location.hash,
+    placement: consumeModalPlacement(),
+    origen_formulario: "modal",
   });
 }
 </script>

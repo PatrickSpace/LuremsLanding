@@ -5,9 +5,9 @@ import { renderEarlyAccessEmail } from "../functions/src/emails/early-access.js"
 const directory = new URL("../docs/email/", import.meta.url);
 await mkdir(directory, {recursive: true});
 const metadata = {};
-for (const [slug, tipoUsuario] of [["paciente", "Paciente"], ["psicologo", "Psicólogo"]]) {
-  const content = renderEarlyAccessEmail({nombre: "{{NOMBRE}}", tipoUsuario});
-  const preview = renderEarlyAccessEmail({nombre: "Persona de ejemplo", tipoUsuario});
+for (const [slug, tipoUsuario, perfilPsicologo] of [["paciente", "Paciente"], ["psicologo", "Psicólogo"], ["interesado", "Psicólogo", "No soy psicólogo pero me interesa el proyecto"]]) {
+  const content = renderEarlyAccessEmail({nombre: "{{NOMBRE}}", tipoUsuario, perfilPsicologo});
+  const preview = renderEarlyAccessEmail({nombre: "Persona de ejemplo", tipoUsuario, perfilPsicologo});
   const previewHtml = preview.html
     .replace("https://lurems.lat/brand/lurems-logo-principal-transparent.png", "../../public/brand/lurems-logo-principal-transparent.png")
     .replace("</head>", '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">\n</head>');

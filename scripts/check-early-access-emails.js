@@ -3,7 +3,7 @@ async (page) => {
   const browser = page.context().browser();
   const results = [];
   for (const width of [375, 390, 1280, 1440]) {
-    for (const variant of ["paciente", "psicologo"]) {
+    for (const variant of ["paciente", "psicologo", "interesado"]) {
       for (const fallback of [false, true]) {
         const context = await browser.newContext({viewport: {width, height: 900}, reducedMotion: "reduce"});
         try {

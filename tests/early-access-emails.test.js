@@ -28,9 +28,18 @@ test("el nombre se escapa en HTML y no se interpreta como una etiqueta", () => {
 });
 
 test("las plantillas HTML y TXT entregables coinciden con el renderer usado en Functions", async () => {
-  for (const [slug, tipoUsuario] of [["paciente", "Paciente"], ["psicologo", "Psicólogo"]]) {
-    const message = renderEarlyAccessEmail({nombre: "{{NOMBRE}}", tipoUsuario});
+  for (const [slug, tipoUsuario, perfilPsicologo] of [["paciente", "Paciente"], ["psicologo", "Psicólogo"], ["interesado", "Psicólogo", "No soy psicólogo pero me interesa el proyecto"]]) {
+    const message = renderEarlyAccessEmail({nombre: "{{NOMBRE}}", tipoUsuario, perfilPsicologo});
     assert.equal(await readFile(new URL(`../docs/email/registro-anticipado-${slug}.html`, import.meta.url), "utf8"), message.html + "\n");
     assert.equal(await readFile(new URL(`../docs/email/registro-anticipado-${slug}.txt`, import.meta.url), "utf8"), message.text);
   }
+});
+
+
+test("el perfil no psicólogo elige variante neutra sin atribuir profesión", () => {
+  const content = renderEarlyAccessEmail({nombre: "<Persona>", tipoUsuario: "Psicólogo", perfilPsicologo: "No soy psicólogo pero me interesa el proyecto"});
+  assert.match(content.text, /interés en el proyecto/);
+  assert.doesNotMatch(content.text, /como psicólogo|registro anticipado en la lista para psicólogos/);
+  assert.match(content.html, /&lt;Persona&gt;/);
+  assert.match(content.html, /#45A99A/);
 });

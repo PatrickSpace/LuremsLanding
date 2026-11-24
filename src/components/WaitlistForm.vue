@@ -1,7 +1,9 @@
 <script setup>
-import { computed, nextTick, reactive, ref, useId, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, useId, watch } from "vue";
 import { ArrowRight, CheckCircle, Loader2, User } from "lucide-vue-next";
 import { trackEvent } from "../services/analytics.js";
+import { observeExposure } from "../services/analytics-exposure.js";
+import { classifiedError } from "../services/analytics-contract.js";
 import { getLeadErrorMessage } from "../services/lead-errors.js";
 
 const props = defineProps({
@@ -35,6 +37,27 @@ const fieldErrors = reactive({});
 const formId = useId();
 const formElement = ref(null);
 const errorElement = ref(null);
+let viewed = false;
+let started = false;
+let stopExposure = () => {};
+function markView() {
+  if (viewed) return;
+  viewed = true;
+  void trackEvent("lead_form_view", {origen_formulario: props.origin});
+}
+function interact(event) {
+  if (!event.isTrusted || (event.type === 'keydown' && event.key === 'Tab')) return;
+  if (started) return;
+  markView();
+  started = true;
+  void trackEvent("lead_form_start", {origen_formulario: props.origin});
+}
+onMounted(() => {
+  stopExposure = observeExposure(formElement.value, markView, {dwellMs: 0,
+    allowed: () => props.origin === 'modal' || !document.querySelector('[data-analytics-modal]')});
+});
+onUnmounted(() => stopExposure());
+
 
 const psychologistProfileOptions = [
   "Psicólogo clínico independiente",
@@ -106,6 +129,7 @@ function clearErrors() {
 }
 
 function selectUserType(type) {
+  if (form.tipoUsuario === type) return;
   form.tipoUsuario = type;
 
   trackEvent("select_user_type", {
@@ -154,6 +178,7 @@ async function onSubmit() {
       formElement.value?.querySelector('[aria-invalid="true"]')?.focus();
       trackEvent("lead_form_error", {
         error_type: "validation",
+        error_code: "invalid_fields",
         error_fields: parsed.error.issues.map((issue) => issue.path[0]).join(","),
         tipo_usuario: data.tipoUsuario,
         origen_formulario: props.origin,
@@ -162,6 +187,7 @@ async function onSubmit() {
     }
 
     const { submitLead } = await import("../services/leads.js");
+    trackEvent("lead_form_submit", {origen_formulario: props.origin});
     await submitLead({ ...parsed.data, origenFormulario: props.origin });
     trackEvent("generate_lead", {
       method: props.origin,
@@ -172,6 +198,7 @@ async function onSubmit() {
     submitted.value = true;
     emit("submitted");
   } catch (cause) {
+    trackEvent("lead_form_error", {...classifiedError(cause), origen_formulario: props.origin, tipo_usuario: data.tipoUsuario});
     error.value = getLeadErrorMessage(cause);
     await nextTick();
     errorElement.value?.focus();
@@ -192,7 +219,7 @@ async function onSubmit() {
     </p>
   </div>
 
-  <form v-else ref="formElement" class="space-y-4" novalidate :aria-busy="loading" @submit.prevent="onSubmit">
+  <form v-else ref="formElement" class="space-y-4" novalidate :aria-busy="loading" @submit.prevent="onSubmit" @input="interact" @change="interact" @click="interact" @keydown="interact">
     <div class="grid grid-cols-2 gap-3">
       <button
         v-for="option in typeOptions"

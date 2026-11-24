@@ -1,6 +1,6 @@
 # Lurems: contexto de producto, tecnología y comunicación
 
-Última revisión: 5 de noviembre de 2026.
+Última revisión local: 21 de noviembre de 2026. Los apartados de publicación de noviembre conservan su evidencia histórica; no prueban el estado actual de producción.
 
 Este documento se basa en el código y los textos de este repositorio. Describe la landing de presentación; no es una auditoría de la app principal ni del entorno publicado. Las interpretaciones de marketing y las propuestas futuras se identifican expresamente. Si el código cambia, revisar este contexto.
 
@@ -103,7 +103,7 @@ Las formulaciones de esta tabla sintetizan el contenido; no son todas citas lite
 
 Visita → identificación con el problema → comprensión de la propuesta → elección de público → registro → confirmación de que se notificará la disponibilidad.
 
-La adquisición de tráfico y la campaña futura de apertura no están implementadas. Se añadió la confirmación automática del registro anticipado mediante una cola privada y Gmail SMTP en Functions: está implementada y probada localmente, pero falta el secreto real y no se desplegó. Registrar un interesado no crea una cuenta ni reserva una sesión. Plantillas nuevas y operación: [correos de acceso temprano](./docs/email/README.md).
+La adquisición de tráfico y la campaña futura de apertura no están implementadas. Se añadió la confirmación automática del registro anticipado mediante una cola privada y Microsoft Graph en Functions: implementada localmente, apagada por defecto y pendiente de configuración/activación. Usa client credentials con secreto de Entra administrado por Firebase CLI y recuperación programada. Registrar un interesado no crea una cuenta ni reserva una sesión. Plantillas nuevas y operación: [correos de acceso temprano](./docs/email/README.md).
 
 La página desarrolla el embudo mediante hero, accesos por público, problema/solución, explicación del recorrido, beneficios, sección profesional, estado actual del desarrollo, FAQ, lista de espera y cierre en el footer.
 
@@ -181,7 +181,7 @@ Los números indican las versiones mayores declaradas en `package.json`; `packag
 | `src/services/lead-validation.js` | Esquema Zod cargado al enviar; normaliza el correo antes de validarlo |
 | `src/services/lead-errors.js` | Mensajes de duplicado por contrato explícito; errores técnicos diferenciados |
 | `functions/src/` | Callable `submitLead`, validación del servidor y registro atómico con índice privado |
-| `functions/src/emails/` | Plantillas nuevas por tipo, transporte Gmail y worker con control de intentos |
+| `functions/src/emails/` | Plantillas por tipo/perfil, transporte Graph y workers con reservas, control de ritmo y recuperación |
 | `docs/email/` | HTML, TXT, metadatos y vistas previas del registro anticipado; configuración y evidencia |
 | `src/services/analytics.js` | Analytics condicionado al host, con inicialización compartida y eventos que no bloquean la web |
 | `src/index.css` | Tokens, fuentes, utilidades, animaciones y reducción de movimiento |
@@ -193,7 +193,7 @@ El copy no está completamente centralizado: parte vive en `site.js` y parte en 
 
 ### Flujo de datos del lead
 
-`WaitlistForm.vue` → validación Zod normalizada → cliente Functions diferido → callable `submitLead` → validación del servidor → transacción Firestore → respuesta `created` → `generate_lead`, éxito y `submitted`. Un duplicado devuelve `already-exists` con tipos registrados; conserva el formulario abierto y editable, sin conversión ni `submitted`. La implementación local todavía no está desplegada.
+`WaitlistForm.vue` → validación Zod normalizada → cliente Functions diferido → callable `submitLead` → validación del servidor → transacción Firestore → respuesta `created` → `generate_lead`, éxito y `submitted`. Un duplicado devuelve `already-exists` con tipos registrados; conserva el formulario abierto y editable, sin conversión ni `submitted`. La callable figura desplegada en el antecedente del 5 de noviembre; los cambios Graph de esta revisión son exclusivamente locales.
 
 | Campo persistido | Valor / tratamiento |
 | --- | --- |
@@ -213,11 +213,11 @@ Inline y modal normalizan con `trim` y minúsculas antes de validar; el servidor
 
 La transacción usa un documento privado `leadRegistrations/{sha256(emailNormalizado)}` como punto de exclusión compartido por instancias y dispositivos. Guarda versión, tipos y fecha, sin correo ni nombre. Cada tipo conserva su propio documento `leads`, incluidos perfil profesional, nombre, origen y fecha; no se sobrescribe el tipo anterior.
 
-Esa misma transacción crea un trabajo `leadEmails/{leadId}` para cada lead nuevo. `sendEarlyAccessEmail` se activa al crearlo, valida el destinatario desde el lead y envía una confirmación nueva para paciente o psicólogo: registro anticipado confirmado y aviso cuando la app esté lista. Los duplicados no crean trabajos y los registros históricos no reciben correos retroactivos. No se usaron plantillas de cuentas de la app.
+Esa misma transacción crea un trabajo `leadEmails/{leadId}` para cada lead nuevo. `sendEarlyAccessEmail` se activa al crearlo, valida el destinatario desde el lead y envía una confirmación para paciente, psicólogo o interesado no psicólogo según su perfil: registro anticipado confirmado y aviso cuando la app esté lista. Los duplicados no crean trabajos y los registros históricos no reciben correos retroactivos. No se usaron plantillas de cuentas de la app.
 
-El remitente Gmail autorizado se configura fuera de Git; la contraseña de aplicación usa el secreto `EARLY_ACCESS_SMTP_PASSWORD`, todavía sin configurar en nube. `sent` significa aceptación SMTP, no recepción en bandeja. Los fallos seguros admiten hasta cinco intentos; resultados inciertos tras iniciar SMTP quedan `needs_review` y no se reenvían automáticamente. En emuladores solo se capturan mensajes con datos sintéticos, sin SMTP real. No se desplegó ni envió correo real. El aviso futuro de apertura requiere decisión del fundador y su propio envío; este flujo no determina cuándo está lista la app.
+El remitente y Reply-To son `contacto@lurems.lat`. Tenant, client ID y mailbox ID son parámetros de servidor; `EARLY_ACCESS_CLIENT_SECRET` se enlaza con los dos workers mediante `defineSecret`. Graph renueva tokens automáticamente según su vigencia, sin refresh tokens. `accepted` significa HTTP 202, no recepción. Hay cinco intentos seguros como máximo, Retry-After, reserva de 120 s y control transaccional compartido de hasta diez inicios/minuto. Un resultado incierto queda `needs_review`, sin reenvío automático. `recoverEarlyAccessEmails` comprueba hasta diez trabajos cada cinco minutos. Solo procesa v2 desde un corte explícito y con el interruptor habilitado; los trabajos históricos v1 permanecen excluidos. No se desplegó, activó ni envió correo real. [Arquitectura y costos](./docs/ARQUITECTURA_CORREO_MICROSOFT365.md), [activación](./docs/ACTIVACION_CORREO_GRAPH.md).
 
-Cuando aún no existe índice, la función lee solo `email`/`tipoUsuario` del histórico desde el servidor, normaliza para comparar y reconoce IDs aleatorios y variantes de mayúsculas/espacios. No modifica documentos antiguos ni requiere migración masiva. La lectura del histórico cuesta proporcionalmente a su tamaño hasta crear el índice mediante un registro válido; un fallo de lectura aborta sin registrar. Un índice inconsistente también se rechaza. No se añadieron CAPTCHA, App Check ni límite por visitante; CORS y un máximo de tres instancias no equivalen a protección completa contra automatización.
+Hasta completar una migración privada con pausa y verificación de cobertura (`functions/src/migrate-index.js`), cuando aún no existe índice, la función lee solo `email`/`tipoUsuario` del histórico desde el servidor, normaliza para comparar y reconoce IDs aleatorios y variantes de mayúsculas/espacios. No modifica documentos antiguos ni requiere migración masiva. La lectura del histórico cuesta proporcionalmente a su tamaño hasta crear el índice mediante un registro válido; un fallo de lectura aborta sin registrar. Un índice inconsistente también se rechaza. No se añadieron CAPTCHA, App Check ni límite por visitante; CORS y un máximo de tres instancias no equivalen a protección completa contra automatización.
 
 **Unicidad implementada localmente (4 de noviembre de 2026):** un registro por correo/tipo, con paciente y psicólogo permitidos por separado y los tres textos de duplicado aprobados. El fundador autorizó usar Functions en este chat después del [encargo inicial](./docs/ENCARGO_DEDUPLICACION_ACCESO_TEMPRANO.md). Las pruebas de integración usan emuladores del proyecto aislado `demo-luremslanding`. No se consultaron leads reales, migró producción ni desplegó la función/reglas/hosting. Contrato, operación y transición: [Functions de acceso temprano](./docs/ACCESO_TEMPRANO_FUNCTIONS.md).
 
@@ -293,3 +293,19 @@ El fundador amplió expresamente el alcance a todos los cambios locales de esta 
 **Resultado de publicación completa:** Hosting `1ecad8cb45e8392d`, publicado `2026-11-05T16:11:05.681Z` en `https://lurems.lat/`; reglas Firestore publicadas y `submitLead` (Node 22, us-central1) activa. Solicitud vacía en producción rechazada con `INVALID_ARGUMENT`, sin escritura ni lead de prueba. Código completo publicado en GitHub (`7d72336`). `sendEarlyAccessEmail` todavía no se desplegó: falta `EARLY_ACCESS_SMTP_PASSWORD`; la CLI exige el secreto incluso al seleccionar solo registro desde el entry point completo, por lo que se usó un entry point de despliegue temporal que exporta únicamente el mismo handler `submitLead`. No se alteró el handler ni sus dependencias; se conserva la cola de correos sin procesador activo. El registro está disponible y el envío de confirmaciones no está activo. Imágenes de Functions con limpieza automática a los siete días. Se habilitaron las APIs necesarias del proyecto, sin actuar sobre la app principal.
 
 Comprobación posterior: siete FAQ y modal real con selección profesional aprobados en Chromium sobre el dominio publicado a 375/390/1280/1440 px, sin enviar leads. Se eliminó del snapshot Git la pista de build de la antigua base aislada; ya no se necesita para la publicación completa.
+
+
+## Estado de despliegue Graph — 22 de noviembre de 2026
+
+Por autorización del fundador se publicaron el índice compuesto y `submitLead`, `sendEarlyAccessEmail`, `recoverEarlyAccessEmails` en `luremslanding`. Buzón compartido `contacto@lurems.lat`, aplicación de un tenant y secreto versión 1 configurados; el valor del secreto no se leyó ni imprimió. Exchange RBAC permite Application Mail.Send únicamente desde contacto; el test administrativo excluye otro buzón. La pertenencia administrativa temporal del operador fue retirada y se verificó su ausencia.
+
+Pruebas reales: tres registros sintéticos (paciente, psicólogo e interesado no psicólogo), un intento por correo, recepción en los tres buzones temporales confirmada, HTML/TXT y From/Reply-To correctos, SPF/DKIM/DMARC aprobados y duplicados rechazados. Un cuarto envío a contacto fue aceptado; su recepción debe comprobarla el usuario. Activación general y corte efectivo: [registro operativo](./docs/deployments/graph-welcome-2026-11-21.json). No se envía histórico v1 ni anterior al corte. Sin cambios de Hosting/UI, DNS o migración histórica; sigue el fallback de deduplicación hasta ejecutar la migración preparada. Estas comprobaciones de desarrollo no son una auditoría independiente ni una validación visual en Outlook/Gmail.
+
+
+## Analytics — implementación local y configuración de cuenta, 24 de noviembre de 2026
+
+Se completó la instrumentación de once eventos con el SDK existente: vistas únicas por ruta, exposición de secciones/formularios, CTA, inicio/selección/envío/error, alta confirmada y contacto. Catálogos acotados y URL/referrer saneados excluyen datos de visitantes; solo se preservan campañas permitidas. Sin cambios de textos, estilos, validación, registro, reglas, Functions o correo. El fundador autorizó después el artefacto aislado: publicado únicamente Hosting en versión `f13b4556961e3608`, con 37 archivos coincidentes con el artefacto aprobado.
+
+En la propiedad existente `luremslanding` se confirmó el vínculo Firebase y el flujo de la landing; coinciden con el Measurement ID del build. Configurados Lima, retención de eventos de 14 meses, once dimensiones y `generate_lead` clave por evento sin valor monetario. Enhanced Measurement ya estaba apagado. Nueve pestañas guardadas con filtro al flujo de la landing, incluido avance de etapas por **Sesiones** y separación inline/modal; no se presenta el embudo nativo de usuarios como sesiones ni GA4 como fuente de verdad de registros.
+
+Dieciséis pruebas unitarias y cuatro recorridos completos con emuladores demo/captura de Analytics aprobados (375/390/1280/1440 px), más resiliencia al bloqueo, error técnico y contactos. Ningún registro/correo real ni conversión sintética enviada a GA4. Después de publicar, DebugView recibió ocho eventos no conversores y se comprobó una sola vista tras anclas. Revisión publicada a anchuras efectivas 375/390/1280/1440 px, sin registros ni correos de prueba. Conversión verificada en emuladores; procesamiento de informes aún necesario. [Contrato, informes y evidencia](./docs/ANALYTICS_GA4.md).

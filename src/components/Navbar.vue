@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { Menu, X } from "lucide-vue-next";
+import { navigationCta } from "../services/analytics-contract.js";
 import { navLinks } from "../data/site.js";
 
 const emit = defineEmits(["open-waitlist"]);
@@ -41,7 +42,7 @@ watch(currentFullPath, () => {
   >
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-[68px]">
-        <RouterLink to="/" class="flex items-center cursor-pointer group" data-testid="nav-logo">
+        <RouterLink to="/" class="flex items-center cursor-pointer group" data-testid="nav-logo" data-analytics-cta="brand_home" data-analytics-placement="navbar">
           <img
             :src="scrolled ? '/brand/lurems-isotipo-transparent.png' : '/brand/lurems-isotipo-negativo.png'"
             alt="Lurems"
@@ -55,6 +56,7 @@ watch(currentFullPath, () => {
             v-for="link in navLinks"
             :key="link.href"
             :to="link.href"
+            :data-analytics-cta="navigationCta(link.href)" data-analytics-placement="navbar_desktop"
             class="relative px-3.5 py-2 rounded-lg text-sm font-medium transition-all"
             :class="isNavLinkActive(link.href) ? 'text-primary bg-primary/8' : 'text-muted-foreground hover:text-foreground hover:bg-accent'"
           >
@@ -64,7 +66,7 @@ watch(currentFullPath, () => {
         </div>
 
         <div class="hidden md:flex items-center gap-2.5">
-          <button class="bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm shadow-primary/20 hover:shadow-primary/25 hover:-translate-y-px transition-all" @click="emit('open-waitlist', 'Paciente')">
+          <button data-analytics-cta="nav_access" data-analytics-placement="navbar_desktop" class="bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm shadow-primary/20 hover:shadow-primary/25 hover:-translate-y-px transition-all" @click="emit('open-waitlist', 'Paciente')">
             Acceso temprano
           </button>
         </div>
@@ -84,13 +86,14 @@ watch(currentFullPath, () => {
           v-for="link in navLinks"
           :key="link.href"
           :to="link.href"
+          :data-analytics-cta="navigationCta(link.href)" data-analytics-placement="navbar_mobile"
           class="block px-4 py-2.5 text-sm font-medium rounded-lg transition-colors"
           :class="isNavLinkActive(link.href) ? 'text-primary bg-primary/8' : 'text-muted-foreground hover:text-foreground hover:bg-accent'"
         >
           {{ link.label }}
         </RouterLink>
         <div class="flex flex-col gap-2 px-4 pt-3 mt-2 border-t border-border/30">
-          <button class="w-full py-2.5 px-4 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all" @click="emit('open-waitlist', 'Paciente')">
+          <button data-analytics-cta="nav_access" data-analytics-placement="navbar_mobile" class="w-full py-2.5 px-4 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all" @click="emit('open-waitlist', 'Paciente')">
             Acceso temprano
           </button>
         </div>

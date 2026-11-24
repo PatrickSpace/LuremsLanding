@@ -5,7 +5,7 @@ Landing web principal de Lurems, migrada como proyecto independiente con Vue, Vi
 ## Comandos
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run build
 npm run preview
@@ -27,7 +27,7 @@ el mensaje de duplicado. El cliente no consulta ni escribe Firestore.
 
 Cada registro nuevo crea también un trabajo privado de correo en la misma
 transacción. `sendEarlyAccessEmail` envía la confirmación de acceso temprano
-por Gmail SMTP usando la plantilla del tipo correspondiente; un duplicado no
+por Microsoft Graph usando la plantilla del tipo y perfil correspondientes; un duplicado no
 genera otra confirmación. Implementación local, todavía sin activar en nube.
 Vistas previas, configuración del secreto y pruebas: [correos de acceso
 temprano](./docs/email/README.md).
@@ -62,3 +62,13 @@ Contrato, costo de lectura del histórico y orden de publicación futura:
 [Functions de acceso temprano](./docs/ACCESO_TEMPRANO_FUNCTIONS.md). Publicar
 requiere autorización; las reglas deben cerrar la escritura antigua antes de
 habilitar la función y la nueva UI.
+
+
+### Correo de bienvenida — preparación Graph
+
+Implementado con Microsoft 365, client credentials y secreto en Firebase. Las tres Functions están desplegadas; RBAC limitado a contacto está verificado y las tres variantes se recibieron en pruebas reales. El estado de activación y sus límites constan en el [registro operativo](docs/deployments/graph-welcome-2026-11-21.json). [Activación y rotación](docs/ACTIVACION_CORREO_GRAPH.md) · [arquitectura](docs/ARQUITECTURA_CORREO_MICROSOFT365.md) · [verificación](docs/VERIFICACION_CORREO_GRAPH.md). Los antecedentes Gmail quedan sustituidos para esta integración.
+
+
+## Medición GA4 — implementación del 24 de noviembre de 2026
+
+Instrumentación local de once eventos, catálogos y saneamiento de URL/referrer, conservando el SDK Firebase existente. Propiedad/flujo verificados, once dimensiones, evento clave `generate_lead`, zona horaria Lima, retención de eventos de 14 meses y nueve pestañas de informes configuradas en GA4. Publicado solo Hosting con autorización explícita, versión `f13b4556961e3608`: 37 archivos verificados y ocho eventos no conversores recibidos en DebugView. La conversión se comprobó únicamente con emuladores; los informes necesitan procesamiento. Contrato, informe por sesiones, pruebas, alcance aislado y activación: [Analytics GA4](docs/ANALYTICS_GA4.md). Sin cambios del correo ni UptimeRobot.

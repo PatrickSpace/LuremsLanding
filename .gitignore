@@ -16,3 +16,12 @@ firestore-debug.log
 functions/.env.luremslanding
 functions/.env.demo-luremslanding
 functions/.secret.local
+
+# Credenciales y parámetros locales: publicar únicamente plantillas.
+.env.*
+!.env.example
+.secret*
+*.pem
+*.key
+*.p12
+*.pfx

@@ -3,43 +3,65 @@ import { getFirestore } from "firebase-admin/firestore";
 import { logger } from "firebase-functions";
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
-import { defineSecret, defineString } from "firebase-functions/params";
+import { onSchedule } from "firebase-functions/v2/scheduler";
+import { defineSecret, defineString, defineBoolean } from "firebase-functions/params";
 import { duplicateMessage, validateLeadRequest } from "./lead-validation.js";
 import { registerLead } from "./register-lead.js";
-import { createGmailTransport } from "./emails/gmail.js";
-import { deliverEarlyAccessEmail } from "./emails/deliver.js";
+import { createGraphTransport } from "./emails/graph.js";
+import { recoverEarlyAccessEmails as recoverEarlyAccessEmailsBatch } from "./emails/recover.js";
+import { deliverEarlyAccessEmail, enabledPolicy } from "./emails/deliver.js";
 
 initializeApp();
 const db = getFirestore();
-const smtpUser = defineString("EARLY_ACCESS_SMTP_USER", {default: "not-configured"});
-const smtpPassword = defineSecret("EARLY_ACCESS_SMTP_PASSWORD");
+const tenantId = defineString("EARLY_ACCESS_TENANT_ID", {default: "not-configured"});
+const clientId = defineString("EARLY_ACCESS_CLIENT_ID", {default: "not-configured"});
+const mailboxId = defineString("EARLY_ACCESS_MAILBOX_ID", {default: "not-configured"});
+const clientSecret = defineSecret("EARLY_ACCESS_CLIENT_SECRET");
+const emailEnabled = defineBoolean("EARLY_ACCESS_EMAIL_ENABLED", {default: false});
+const activationTime = defineString("EARLY_ACCESS_ACTIVATION_TIME", {default: ""});
+const testRecipients = defineString("EARLY_ACCESS_TEST_RECIPIENTS", {default: ""});
+let graphTransport;
+const policy = () => ({...enabledPolicy({enabled: emailEnabled.value(), activationTime: activationTime.value()}),
+  testRecipients: testRecipients.value().split(",").map(value => value.trim().toLowerCase()).filter(Boolean)});
+const createTransport = jobId => {
+  // Unconditionally capture in emulators, including misconfigured test environments.
+  if (process.env.FUNCTIONS_EMULATOR === "true") {
+    if (process.env.GCLOUD_PROJECT !== "demo-luremslanding") throw Object.assign(new Error("EMAIL_CONFIG"), {code: "EMAIL_CONFIG"});
+    return {verify: async () => true, send: async message => {
+      await db.collection("emailTestDeliveries").doc(jobId).create(message);
+      return {status: 202};
+    }};
+  }
+  graphTransport ??= createGraphTransport({tenantId: tenantId.value(), clientId: clientId.value(),
+    mailboxId: mailboxId.value(), clientSecret: clientSecret.value()});
+  return graphTransport;
+};
+const workerOptions = {region: "us-central1", minInstances: 0, maxInstances: 1, concurrency: 1,
+  memory: "256MiB", timeoutSeconds: 60, secrets: [clientSecret]};
 
 export const sendEarlyAccessEmail = onDocumentCreated({
-  document: "leadEmails/{leadId}", region: "us-central1",
-  retry: true, maxInstances: 1, concurrency: 1, memory: "256MiB", timeoutSeconds: 60,
-  secrets: [smtpPassword],
+  ...workerOptions, document: "leadEmails/{leadId}", retry: true,
 }, async event => {
   if (!event.data) return;
-  const createTransport = jobId => {
-    // Emulator runs are always local captures; never connect to Gmail from tests.
-    if (process.env.FUNCTIONS_EMULATOR === "true") {
-      if (process.env.GCLOUD_PROJECT !== "demo-luremslanding") throw Object.assign(new Error("Use the isolated demo project"), {code: "EMAIL_CONFIG"});
-      return {
-        verify: async () => true,
-        send: async message => {
-          await db.collection("emailTestDeliveries").doc(jobId).create(message);
-          return {accepted: [message.to], rejected: []};
-        },
-      };
-    }
-    return createGmailTransport({user: smtpUser.value(), password: smtpPassword.value()});
-  };
   try {
-    await deliverEarlyAccessEmail({db, jobRef: event.data.ref, createTransport});
-  } catch (error) {
-    const code = ["EMAIL_BUSY", "EMAIL_RETRY", "EMAIL_STATE"].includes(error?.code) ? error.code : "EMAIL_INTERNAL";
-    logger.warn("early_access_email_retry", {code});
-    throw new Error(code);
+    await deliverEarlyAccessEmail({db, jobRef: event.data.ref, createTransport, policy: policy()});
+  } catch {
+    logger.warn("early_access_email_retry", {code: "EMAIL_WORKER_RETRY"});
+    // Sanitize before handing an exception to the Functions runtime.
+    throw new Error("EMAIL_WORKER_RETRY");
+  }
+});
+
+export const recoverEarlyAccessEmails = onSchedule({
+  ...workerOptions, schedule: "every 5 minutes", timeZone: "Etc/UTC", retryCount: 0,
+}, async () => {
+  try {
+    const result = await recoverEarlyAccessEmailsBatch({db, createTransport, policy: policy(),
+      onError: () => logger.warn("early_access_email_recovery_failed", {code: "EMAIL_RECOVERY_JOB"})});
+    if (result.errors) logger.warn("early_access_email_recovery_partial", {count: result.errors});
+  } catch {
+    logger.warn("early_access_email_recovery_failed", {code: "EMAIL_RECOVERY_QUERY"});
+    throw new Error("EMAIL_RECOVERY_QUERY");
   }
 });
 

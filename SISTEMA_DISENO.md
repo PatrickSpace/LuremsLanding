@@ -299,3 +299,25 @@ Al adoptar un cambio oficial del sistema, actualizar este documento, su fecha de
 ### Publicación completa — comprobación del 5 de noviembre de 2026
 
 Por autorización posterior del fundador se publicó el estado local completo de la landing en Hosting `1ecad8cb45e8392d`, junto con reglas y callable de registro. Cuatro recorridos de Chromium sobre el dominio publicado (375/390/1280/1440 px): siete FAQ literales, apertura/cierre, teclado, ausencia de desbordamiento, modal real y selección profesional aprobados. Se conservan los componentes y estilos revisados en los cierres anteriores. Build y ocho pruebas unitarias aprobados; veinte pruebas de integración aprobadas al repetir la ejecución tras un primer intento con un fallo. No se enviaron leads ni correos de prueba. `sendEarlyAccessEmail` pendiente por secreto real ausente; la callable se publicó con un entry point temporal sin ese export, conservando su handler. No se verificó persistencia real ni recepción de correo; el fundador realizará la prueba del formulario.
+
+
+### 11.11. Cierre local — Microsoft Graph y variante neutra (21 de noviembre de 2026)
+
+- [x] Diff respecto a `7800ccf`: sin cambios en `src/`, `public/`, estilos, componentes ni recursos de la landing. `index.html` solo recupera el metadato `contactPoint` con `contacto@lurems.lat`, por resolución explícita del fundador; descripciones recientes conservadas. Sin impacto visual en la landing.
+- [x] Nueva variante de correo para interesados no psicólogos con la estructura existente. Contrastadas **03 — Variables** y **12 — Components** de la web oficial: teal de marca, texto oscuro, Poppins con fallback Arial, escala tipográfica/espaciado, radios 12/20 px y logo oficial sin modificaciones.
+- [x] 24 casos Chromium locales: tres variantes × 375/390/1280/1440 px × recursos externos disponibles/bloqueados. Textos, ausencia de desbordamiento, logo/alt, enlaces, hover, foco por teclado y movimiento reducido comprobados; capturas de la nueva variante móvil/escritorio revisadas visualmente. Sin estados de formulario afectados.
+- [x] Build, nueve pruebas del proyecto y 26 pruebas de servidor/demo aprobados; cinco tests unitarios de Graph incluidos en estas últimas. Sin correo real ni conexión de tests a Microsoft, despliegue, migración de datos reales o modificación de permisos/DNS.
+- [x] Límites: autocomprobación de desarrollo, sin recepción real en clientes Outlook/Gmail, lector de pantalla, modo oscuro nativo ni certificación global de la landing. Sin nuevas excepciones de marca. Evidencia y pendientes: [verificación Graph](./docs/VERIFICACION_CORREO_GRAPH.md).
+
+
+Cierre posterior al despliegue — 22 de noviembre de 2026: verificado nuevamente que `src/` y `public/` no cambian respecto a la base; la diferencia de `index.html` sigue limitada a `contactPoint`. Backend publicado y tres variantes recibidas en buzones temporales; se comprobó contenido HTML/TXT y escape. La revisión visual conserva los 24 casos Chromium anteriores; no se acredita representación visual dentro de Outlook/Gmail. Sin cambios adicionales de tokens, componentes o UI ni nuevas excepciones de marca.
+
+
+### 11.12. Cierre — instrumentación Analytics (24 de noviembre de 2026)
+
+- [x] Cambios limitados a atributos de instrumentación, servicios, observación y llamadas de eventos. Comparación estructural de los nueve componentes afectados contra la base: textos, clases, estilos, tokens, iconos y recursos sin cambios. Validación, mensajes y servicio de registro conservados. No se rediseña ni se certifica globalmente la landing.
+- [x] Recorridos finales a 375/390/1280/1440 px: inline y modal, normal/preselección, teclado, exposición real, validación, carga, duplicado y éxito contra emuladores demo, sin desbordamiento horizontal. Error técnico y Analytics bloqueado comprobados aparte. Capturas de móvil/escritorio revisadas. Exposición excluye pestañas ocultas y ancestros con visibilidad oculta u opacidad cero, incluidas transiciones del modal.
+- [x] Build del workspace y artefacto aislado correctos; 16/16 pruebas unitarias. Se conserva el Brand System de los componentes existentes, sin nuevas excepciones ni migraciones globales. Autocomprobación de desarrollo, sin lector de pantalla, dispositivo físico ni auditoría independiente. No hubo publicación ni pruebas visuales en producción para estos cambios. Evidencia: [Analytics GA4](./docs/ANALYTICS_GA4.md).
+
+
+Publicación posterior autorizada — Analytics, 24 de noviembre de 2026: Hosting `f13b4556961e3608`, 37 archivos HTTPS idénticos al artefacto aislado. Comprobación sobre `lurems.lat` a 375/390/1280/1440 px efectivos (anchura DOM verificada), sin overflow; modal normal y validación vacía móvil revisados, con capturas. La ventana de depuración emergente no cambiaba su tamaño y fue excluida de esa matriz; se usó una pestaña controlada. Conservados textos, estilos, tokens y componentes, sin nuevas excepciones de marca. Ocho eventos no conversores recibidos en DebugView y una page_view tras anclas. Sin alta real, correo ni despliegue de otros productos; autocomprobación de desarrollo.

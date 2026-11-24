@@ -6,5 +6,9 @@
   "psicologo": {
     "subject": "Ya estás en la lista profesional de acceso temprano de Lurems",
     "preheader": "Recibimos tu interés en Lurems para profesionales. Te avisaremos cuando la app esté lista."
+  },
+  "interesado": {
+    "subject": "Ya estás en la lista de acceso temprano de Lurems",
+    "preheader": "Tu interés en el proyecto quedó registrado. Te avisaremos cuando Lurems esté lista."
   }
 }
