@@ -291,15 +291,17 @@ Publicación posterior autorizada: versión Hosting `e90e8093f4316e48`, con diez
 - [x] Chromium local a 375/390/1280/1440 px: siete preguntas y respuestas exactas en el orden aprobado; apertura/cierre individual, cierre de la anterior al abrir otra, Enter/Espacio y navegación con Tab comprobados. Respuestas completas sin recorte ni desbordamiento horizontal; capturas de móvil y escritorio revisadas con movimiento reducido.
 - [x] Build, ocho pruebas existentes y revisión del delta aprobados. Formulario y otras secciones intactos, sin leads ni mensajes enviados. No se publicó ni desplegó; sin comprobación de producción, otros navegadores, dispositivo físico, lector de pantalla ni auditoría independiente.
 
-## 12. Mantenimiento
-
-### Cierre local — botón flotante de WhatsApp (26 de noviembre de 2026)
+### 11.13. Cierre local — botón flotante de WhatsApp (26 de noviembre de 2026)
 
 - [x] Contrastados la guía local, tokens y componentes existentes con **12 — Components** del Brand System oficial renderizado. Acción teal 700 `#2A6C63`, hover teal 800 `#1F504A`, activo `foreground`, texto blanco (contraste normal aproximado 6,13:1), Poppins 14/600, icono Lucide 24 px/trazo 1,5, radio 20 px y sombra S oficial. Nuevos tokens semánticos centralizados; sin cambios en logos ni migración global.
 - [x] Chromium local a 375/390/767/768/1024/1280/1440 px: enlace correcto, alto 56 px, texto en escritorio e icono con nombre accesible en móvil, sin desbordamiento ni superposición con el control del video. Se reserva espacio en el hero y al final del footer; capturas de escritorio, móvil y pie revisadas visualmente.
 - [x] Normal, hover, activo, foco visible mediante Tab y activación mediante clic/Enter comprobados, con movimiento reducido. El botón desaparece del DOM al abrir el modal y reaparece al cerrarlo. No tiene estados de carga/error/éxito propios. Destino externo interceptado durante la comprobación; no se contactó WhatsApp ni se enviaron mensajes/leads.
 - [x] Build, 16 pruebas existentes, contrato `contact_click` con `placement=floating` y diff comprobados. Evidencia local ignorada: `output/playwright/whatsapp-verification.log`, `whatsapp-*.png` y `brand-components.png`.
 - [x] Implementación local sin publicación. Autocomprobación de desarrollo: sin dispositivo físico, lector de pantalla, apertura en la app real de WhatsApp ni auditoría independiente. Sin excepciones nuevas de marca; no se certifica conformidad global del sitio.
+
+Publicación posterior autorizada — 26 de noviembre de 2026: código `5599d6d` en `main`, Hosting `5beb7eb857bfd5f4`, 37 archivos HTTPS idénticos al build. Chromium sobre `lurems.lat` a 375/390/1280/1440 px: normal, hover, activo, Tab/foco, clic/Enter, ocultación/restauración con el modal, sin desbordamiento ni superposición con el control de video. Capturas móviles y de escritorio revisadas; valores del componente coinciden con la comprobación local. Destino WhatsApp interceptado y Analytics bloqueado durante la prueba, sin mensajes ni leads. Sin Functions/reglas, nuevas excepciones de marca ni cambios adicionales de UI. [Evidencia](./docs/deployments/whatsapp-button-2026-11-26.json).
+
+## 12. Mantenimiento
 
 Al adoptar un cambio oficial del sistema, actualizar este documento, su fecha de consulta y los mapeos afectados. Mantener el enlace desde `AGENTS.md` y la referencia desde `CONTEXTO_PROYECTO.md`. No transformar decisiones puntuales de la landing en reglas oficiales sin evidencia en el Brand System o instrucción explícita del usuario.
 

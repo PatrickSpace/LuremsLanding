@@ -1,0 +1,132 @@
+{
+  "date_lima": "2026-11-26",
+  "source_commit": "5599d6d",
+  "branch": "main",
+  "url": "https://lurems.lat/",
+  "firebase_project": "luremslanding",
+  "hosting_site": "luremslanding",
+  "hosting_version": "5beb7eb857bfd5f4",
+  "release_time_utc": "2026-11-27T02:47:43.193Z",
+  "scope": "Firebase Hosting only",
+  "artifact_count": 37,
+  "all_artifacts_match": true,
+  "browser": {
+    "results": [
+      {
+        "width": 375,
+        "normal": {
+          "href": "https://wa.me/51994875357",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "width": 56,
+          "height": 56,
+          "background": "rgb(42, 108, 99)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "20px",
+          "font": "Poppins, system-ui, sans-serif",
+          "overflow": false,
+          "overlap": false
+        },
+        "hover": "rgb(31, 80, 74)",
+        "active": "rgb(26, 58, 56)",
+        "focus": {
+          "focused": true,
+          "visible": true,
+          "outline": "solid"
+        },
+        "modal": "hidden/restored"
+      },
+      {
+        "width": 390,
+        "normal": {
+          "href": "https://wa.me/51994875357",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "width": 56,
+          "height": 56,
+          "background": "rgb(42, 108, 99)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "20px",
+          "font": "Poppins, system-ui, sans-serif",
+          "overflow": false,
+          "overlap": false
+        },
+        "hover": "rgb(31, 80, 74)",
+        "active": "rgb(26, 58, 56)",
+        "focus": {
+          "focused": true,
+          "visible": true,
+          "outline": "solid"
+        },
+        "modal": "hidden/restored"
+      },
+      {
+        "width": 1280,
+        "normal": {
+          "href": "https://wa.me/51994875357",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "width": 155.15625,
+          "height": 56,
+          "background": "rgb(42, 108, 99)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "20px",
+          "font": "Poppins, system-ui, sans-serif",
+          "overflow": false,
+          "overlap": false
+        },
+        "hover": "rgb(31, 80, 74)",
+        "active": "rgb(26, 58, 56)",
+        "focus": {
+          "focused": true,
+          "visible": true,
+          "outline": "solid"
+        },
+        "modal": "hidden/restored"
+      },
+      {
+        "width": 1440,
+        "normal": {
+          "href": "https://wa.me/51994875357",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "width": 155.15625,
+          "height": 56,
+          "background": "rgb(42, 108, 99)",
+          "color": "rgb(255, 255, 255)",
+          "radius": "20px",
+          "font": "Poppins, system-ui, sans-serif",
+          "overflow": false,
+          "overlap": false
+        },
+        "hover": "rgb(31, 80, 74)",
+        "active": "rgb(26, 58, 56)",
+        "focus": {
+          "focused": true,
+          "visible": true,
+          "outline": "solid"
+        },
+        "modal": "hidden/restored"
+      }
+    ],
+    "clickUrl": "https://wa.me/51994875357",
+    "enterUrl": "https://wa.me/51994875357",
+    "externalRequestsIntercepted": true
+  },
+  "local_validation": {
+    "build": "passed",
+    "existing_unit_tests": "16/16 passed before deployment"
+  },
+  "design_review": "Official Components reference and local tokens compared; desktop/mobile screenshots reviewed; no new brand exceptions.",
+  "limits": [
+    "Chromium only; no physical device or screen reader.",
+    "WhatsApp requests intercepted; destination verified without opening the real app or sending messages.",
+    "Analytics collection blocked during production UI checks. No leads submitted."
+  ],
+  "evidence_local_ignored": [
+    "output/playwright/whatsapp-hosting-deploy.log",
+    "output/playwright/whatsapp-published-artifacts.json",
+    "output/playwright/whatsapp-published-verification.log",
+    "output/playwright/whatsapp-published-*.png"
+  ]
+}

@@ -40,7 +40,7 @@ Fuente ejecutable: `src/services/analytics-contract.js`.
 - `origen_formulario`/`method`: `home-inline`, `modal`, `waitlist` (valor predeterminado existente, sin instancia adicional en Home).
 - `tipo_usuario`: `Paciente`, `Psicólogo`. `perfil_psicologo`: exclusivamente las cuatro opciones existentes del formulario, incluido el interesado no psicólogo. No se infiere salud o diagnóstico.
 - `section_id`: `hero`, `audiences`, `patient_proposal`, `how_it_works`, `continuity`, `psychologists`, `development`, `faq`, `brand`, `waitlist`, `footer`.
-- `placement`: `navbar`, `navbar_desktop`, `navbar_mobile`, `hero`, `audiences`, `continuity`, `psychologists`, `development`, `footer`, `floating` (botón de WhatsApp añadido localmente el 26 de noviembre de 2026), `unspecified` (apertura sin CTA capturado).
+- `placement`: `navbar`, `navbar_desktop`, `navbar_mobile`, `hero`, `audiences`, `continuity`, `psychologists`, `development`, `footer`, `floating` (botón de WhatsApp publicado el 26 de noviembre de 2026; contrato comprobado localmente, sin envío de clics sintéticos a GA4), `unspecified` (apertura sin CTA capturado).
 - `contact_type`: `email`, `whatsapp`, `linkedin`, `instagram`, `twitter`.
 - Campos de error: `nombre`, `email`, `tipoUsuario`, `perfilPsicologo`; combinación ordenada y sin valores.
 
