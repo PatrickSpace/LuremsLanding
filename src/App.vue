@@ -3,6 +3,7 @@ import { ref } from "vue";
 import Navbar from "./components/Navbar.vue";
 import Footer from "./components/Footer.vue";
 import WaitlistModal from "./components/WaitlistModal.vue";
+import WhatsAppButton from "./components/WhatsAppButton.vue";
 import { trackEvent } from "./services/analytics.js";
 import { consumeModalPlacement, useLandingAnalytics } from "./composables/useLandingAnalytics.js";
 
@@ -30,5 +31,6 @@ function openWaitlist(type = "Paciente") {
     <RouterView @open-waitlist="openWaitlist" />
   </main>
   <Footer @open-waitlist="openWaitlist" />
+  <WhatsAppButton v-if="!modalOpen" />
   <WaitlistModal v-model:open="modalOpen" :default-type="defaultType" />
 </template>

@@ -99,6 +99,8 @@ Las formulaciones de esta tabla sintetizan el contenido; no son todas citas lite
 
 ### Embudo implementado
 
+**Contacto flotante por WhatsApp — implementación local (26 de noviembre de 2026):** `WhatsAppButton.vue`, integrado en `App.vue`, abre `https://wa.me/51994875357` en otra pestaña sin mensaje predefinido ni envío automático. Permanece en la esquina inferior derecha al desplazarse, muestra texto en escritorio e icono con nombre accesible en móvil y se retira mientras el modal está abierto. Usa los fundamentos del Brand System y reserva espacio junto al control del hero y al final del footer. Reutiliza `contact_click` con `contact_type=whatsapp` y `placement=floating`; conserva el enlace existente de contacto. No crea un lead ni cambia el acceso temprano. Sin publicación en este encargo.
+
 **«Dónde estamos hoy» — implementado y publicado (5 de noviembre de 2026):** `DevelopmentStatusSection.vue` sustituye las cuatro tarjetas por el bloque compacto aprobado en `docs/prototipos/donde-estamos-hoy.html`: «Estamos desarrollando Lurems.», explicación de la lista gratuita, aviso de apertura y nota sin fecha de lanzamiento. El CTA «Quiero recibir el aviso» abre el modal general mediante el evento existente sin imponer un tipo; `App.vue` conserva su selección predeterminada de paciente y permite cambiar de público. La fila inferior incorpora correo y WhatsApp visibles con enlaces `mailto:` y `wa.me`, sin envío automático de mensajes. Texto/CTA en dos columnas desde 1280 px y contactos debajo; en móvil se apilan con CTA de ancho completo. Se retiraron `validationGoals` y su import porque solo alimentaban las tarjetas eliminadas. El fundador autorizó después su publicación en GitHub y Firebase. Publicada únicamente esta sección sobre la base profesional existente: Hosting `e90e8093f4316e48` (06:04:40 UTC), sin Functions, reglas ni trabajo local ajeno. Diez recorridos aprobados sobre el dominio publicado; sin leads ni mensajes enviados.
 
 Visita → identificación con el problema → comprensión de la propuesta → elección de público → registro → confirmación de que se notificará la disponibilidad.
@@ -176,6 +178,7 @@ Los números indican las versiones mayores declaradas en `package.json`; `packag
 | `src/components/PsychologistsSection.vue` | Sección profesional aprobada, cuatro funcionalidades previstas y CTA al modal segmentado |
 | `src/components/WaitlistForm.vue` | Público, perfil, validación, envío y confirmación |
 | `src/components/WaitlistModal.vue` | Modal mediante Teleport y transición |
+| `src/components/WhatsAppButton.vue` | Enlace flotante al WhatsApp autorizado; oculto con el modal abierto |
 | `src/services/firebase.js` | Configuración e inicialización de la app base, sin Firestore |
 | `src/services/leads.js` | Carga diferida del cliente de Functions; invoca `submitLead` sin acceso directo a Firestore |
 | `src/services/lead-validation.js` | Esquema Zod cargado al enviar; normaliza el correo antes de validarlo |

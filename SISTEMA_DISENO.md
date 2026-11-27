@@ -293,6 +293,14 @@ Publicación posterior autorizada: versión Hosting `e90e8093f4316e48`, con diez
 
 ## 12. Mantenimiento
 
+### Cierre local — botón flotante de WhatsApp (26 de noviembre de 2026)
+
+- [x] Contrastados la guía local, tokens y componentes existentes con **12 — Components** del Brand System oficial renderizado. Acción teal 700 `#2A6C63`, hover teal 800 `#1F504A`, activo `foreground`, texto blanco (contraste normal aproximado 6,13:1), Poppins 14/600, icono Lucide 24 px/trazo 1,5, radio 20 px y sombra S oficial. Nuevos tokens semánticos centralizados; sin cambios en logos ni migración global.
+- [x] Chromium local a 375/390/767/768/1024/1280/1440 px: enlace correcto, alto 56 px, texto en escritorio e icono con nombre accesible en móvil, sin desbordamiento ni superposición con el control del video. Se reserva espacio en el hero y al final del footer; capturas de escritorio, móvil y pie revisadas visualmente.
+- [x] Normal, hover, activo, foco visible mediante Tab y activación mediante clic/Enter comprobados, con movimiento reducido. El botón desaparece del DOM al abrir el modal y reaparece al cerrarlo. No tiene estados de carga/error/éxito propios. Destino externo interceptado durante la comprobación; no se contactó WhatsApp ni se enviaron mensajes/leads.
+- [x] Build, 16 pruebas existentes, contrato `contact_click` con `placement=floating` y diff comprobados. Evidencia local ignorada: `output/playwright/whatsapp-verification.log`, `whatsapp-*.png` y `brand-components.png`.
+- [x] Implementación local sin publicación. Autocomprobación de desarrollo: sin dispositivo físico, lector de pantalla, apertura en la app real de WhatsApp ni auditoría independiente. Sin excepciones nuevas de marca; no se certifica conformidad global del sitio.
+
 Al adoptar un cambio oficial del sistema, actualizar este documento, su fecha de consulta y los mapeos afectados. Mantener el enlace desde `AGENTS.md` y la referencia desde `CONTEXTO_PROYECTO.md`. No transformar decisiones puntuales de la landing en reglas oficiales sin evidencia en el Brand System o instrucción explícita del usuario.
 
 

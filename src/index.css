@@ -141,6 +141,12 @@
   --primary: #45A99A;
   --primary-foreground: #ffffff;
 
+  /* Accessible brand action: official teal 700/800 and button foundations. */
+  --brand-action: #2A6C63;
+  --brand-action-hover: #1F504A;
+  --radius-action: 20px;
+  --shadow-brand-s: 0 2px 8px rgba(26,58,56,.08), 0 1px 3px rgba(26,58,56,.05);
+
   /* Secondary - psychologist purple */
   --secondary: #7B6FD0;
   --secondary-foreground: #ffffff;

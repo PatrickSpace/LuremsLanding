@@ -287,7 +287,7 @@ h1 { font-size: clamp(3rem, 5.1vw, 4.7rem); line-height: 1.1; font-weight: 650; 
 .video-hero__secondary { color: white; padding: 15px 0; border-bottom: 1px solid #ffffff50; }
 .video-hero__secondary:hover { border-color: white; }
 .video-hero__note { font-size: 12px; color: #bed3ca; margin-top: 20px; }
-.video-hero__footer { border-top: 1px solid #ffffff26; padding-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #e0eae6; font-size: 11px; }
+.video-hero__footer { border-top: 1px solid #ffffff26; padding-top: 24px; padding-right: 176px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #e0eae6; font-size: 11px; }
 .video-hero__discover, .video-hero__signature, .video-hero__playback { display: inline-flex; align-items: center; gap: 10px; }
 .video-hero__signature { margin-left: auto; }
 .video-hero__playback { border: 1px solid #ffffff40; border-radius: 999px; padding: 10px 14px; color: white; background: #123c3266; cursor: pointer; }
@@ -310,7 +310,7 @@ h1 { font-size: clamp(3rem, 5.1vw, 4.7rem); line-height: 1.1; font-weight: 650; 
   .video-hero__primary { width: 100%; font-size: 12px; }
   .video-hero__secondary { font-size: 12px; }
   .video-hero__signature { display: none; }
-  .video-hero__footer { font-size: 10px; gap: 12px; padding-top: 18px; }
+  .video-hero__footer { font-size: 10px; gap: 12px; padding-top: 18px; padding-right: 56px; }
   .video-hero__playback { padding: 10px; }
   .video-hero__playback span { display: none; }
 }

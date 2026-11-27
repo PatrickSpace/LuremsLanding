@@ -7,7 +7,7 @@ export const profiles = ['Psicólogo clínico independiente', 'Psicólogo clíni
 export const fields = ['nombre', 'email', 'tipoUsuario', 'perfilPsicologo'];
 export const errorCodes = ['invalid_fields', 'invalid_argument', 'already_exists', 'unavailable', 'deadline_exceeded', 'permission_denied', 'resource_exhausted', 'internal'];
 export const errorTypes = ['validation', 'duplicate', 'connectivity', 'permissions', 'limit', 'internal'];
-export const placements = ['navbar', 'navbar_desktop', 'navbar_mobile', 'hero', 'audiences', 'continuity', 'psychologists', 'development', 'footer', 'unspecified'];
+export const placements = ['navbar', 'navbar_desktop', 'navbar_mobile', 'hero', 'audiences', 'continuity', 'psychologists', 'development', 'footer', 'floating', 'unspecified'];
 export const contacts = ['email', 'whatsapp', 'linkedin', 'instagram', 'twitter'];
 export const ctas = {
   brand_home: {target: 'home', placements: ['navbar']},
