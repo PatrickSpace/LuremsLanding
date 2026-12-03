@@ -3,6 +3,7 @@ import { navigationCta } from "../services/analytics-contract.js";
 import { ArrowUpRight } from "lucide-vue-next";
 
 const emit = defineEmits(["open-waitlist"]);
+const showSocialLinks = false;
 
 const productLinks = [
   { href: "/#como-funciona", label: "Cómo funciona" },
@@ -42,10 +43,10 @@ const companyLinks = [
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           <div class="lg:col-span-4">
             <img src="/brand/lurems-logo-negativo.png" alt="Lurems" class="h-20 w-auto object-contain mb-5" />
-            <p class="text-sm text-white/50 leading-relaxed max-w-xs mb-6">
+            <p class="text-sm text-white/50 leading-relaxed max-w-xs" :class="{ 'mb-6': showSocialLinks }">
               La plataforma está en desarrollo. Hoy puedes apuntarte a la lista de acceso temprano.
             </p>
-            <div class="flex gap-2.5">
+            <div v-if="showSocialLinks" class="flex gap-2.5">
               <a data-analytics-contact="linkedin" data-analytics-placement="footer" href="https://linkedin.com/company/lurems" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">in</a>
               <a data-analytics-contact="instagram" data-analytics-placement="footer" href="https://instagram.com/lurems" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">ig</a>
               <a data-analytics-contact="twitter" data-analytics-placement="footer" href="https://twitter.com/lurems" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/30 flex items-center justify-center transition-all duration-300 border border-white/10 hover:border-primary/30">x</a>
