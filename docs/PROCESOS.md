@@ -22,3 +22,10 @@ Cuando una incidencia llega por el canal de Slack aprobado, conserva el hilo com
 4. **Firebase Hosting:** publica desde `producción` únicamente lo que se aprobó, en `lurems.lat` (sitio `luremslanding`) y verifica el resultado. Crear o actualizar la rama no sustituye la autorización ni el despliegue. No publiques Functions, reglas, índices ni otros recursos sin su propia aprobación.
 
 El frontend de Vercel no aísla los datos si apunta al Firebase real. Usa datos sintéticos para pruebas de rutina; solo usa cuentas y registros de QA autorizados cuando una validación requiera producción. Registra el SHA aprobado, el SHA publicado, la verificación en el dominio oficial y cualquier diferencia de configuración. No autorices dominios nuevos ni desactives protecciones de Firebase como parte de una prueba ordinaria.
+
+## Enlaces para cada entorno
+
+- [Revisión final en Vercel, rama `main`](https://lurems-landing.vercel.app/). Usa este enlace estable para la validación final. Antes de enviarlo, comprueba que corresponde al SHA candidato. Un preview con URL por commit puede servir para revisar un cambio aislado, pero no sustituye el enlace estable para la aceptación final.
+- [Producción en Firebase Hosting](https://lurems.lat/). Verifícala solo después de publicar el SHA autorizado desde `producción`.
+- GitHub: [`main`](https://github.com/PatrickSpace/LuremsLanding/tree/main) y [`producción`](https://github.com/PatrickSpace/LuremsLanding/tree/producci%C3%B3n).
+- Para revisar la Landing, comprueba la portada y el formulario sin enviar datos por defecto. Las pruebas con un envío real requieren la autorización y los registros de QA descritos en la guía privada.
