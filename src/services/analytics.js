@@ -3,7 +3,7 @@ import { firebaseApp } from './firebase.js';
 import { allowedHosts, eventParams, sanitizedLocation, sanitizedReferrer, pageTitle } from './analytics-contract.js';
 
 function context() {
-  return {page_location: sanitizedLocation(window.location.href), page_path: '/', page_title: pageTitle,
+  return {page_location: sanitizedLocation(window.location.href), page_path: new URL(sanitizedLocation(window.location.href)).pathname, page_title: pageTitle,
     page_referrer: sanitizedReferrer(document.referrer)};
 }
 // A single initialization and owner of manual page_view. Enhanced Measurement must

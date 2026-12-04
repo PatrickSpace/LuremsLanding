@@ -48,8 +48,8 @@ export function sanitizedLocation(value) {
   try {
     const url = new URL(value);
     if (!allowedHosts.includes(url.hostname) || url.protocol !== 'https:' || url.username || url.password || url.port) return 'https://lurems.lat/';
-    // There is currently only one real route. Never transmit unknown path segments.
-    const clean = new URL('/', url.origin);
+    // Only public routes are allowed; never transmit arbitrary path segments.
+    const clean = new URL(url.pathname === "/para-psicologos" ? "/para-psicologos" : "/", url.origin);
     for (const [key, values] of Object.entries(campaignValues)) {
       const entries = url.searchParams.getAll(key);
       if (entries.length === 1 && values.includes(entries[0])) clean.searchParams.set(key, entries[0]);

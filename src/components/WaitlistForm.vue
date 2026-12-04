@@ -59,11 +59,12 @@ onMounted(() => {
 onUnmounted(() => stopExposure());
 
 
+const neutralPsychologistProfile = "No soy psicólogo pero me interesa el proyecto";
 const psychologistProfileOptions = [
   "Psicólogo clínico independiente",
   "Psicólogo clínico dependiente",
   "Psicólogo con otra especialidad",
-  "No soy psicólogo pero me interesa el proyecto",
+  neutralPsychologistProfile,
 ];
 
 const typeOptions = [
@@ -264,7 +265,9 @@ async function onSubmit() {
         :class="[inputClass, fieldErrors.perfilPsicologo && 'ring-1 ring-destructive']"
       >
         <option value="" disabled>Tu perfil profesional</option>
-        <option v-for="profile in psychologistProfileOptions" :key="profile" :value="profile">{{ profile }}</option>
+        <option v-for="profile in psychologistProfileOptions" :key="profile" :value="profile">
+          {{ profile === neutralPsychologistProfile ? "No soy psicólogo, pero me interesa el proyecto" : profile }}
+        </option>
       </select>
       <span v-if="fieldErrors.perfilPsicologo" :id="`${formId}-profile-error`" role="alert" class="block text-xs leading-[1.5] text-foreground" :class="isDark ? 'bg-card rounded-lg px-2 py-1' : ''">{{ fieldErrors.perfilPsicologo }}</span>
     </label>

@@ -12,6 +12,8 @@ test('URL/referrer: preserves only approved attribution and removes personal/fre
   }
   assert.equal(contract.sanitizedLocation('https://lurems.lat/?utm_source=qa&utm_source=google'),'https://lurems.lat/');
   for (const url of ['javascript:alert(1)','https://attacker.test/','https://user:secret@lurems.lat/','http://lurems.lat/']) assert.equal(contract.sanitizedLocation(url),'https://lurems.lat/');
+  assert.equal(contract.sanitizedLocation('https://lurems.lat/para-psicologos?rate=100&patients=10#calculadora'),'https://lurems.lat/para-psicologos');
+  assert.equal(contract.sanitizedLocation('https://lurems.lat/para-psicologos/private'),'https://lurems.lat/');
   assert.equal(contract.sanitizedReferrer('https://www.google.com/search?q=person@example.test'),'https://www.google.com/');
   assert.equal(contract.sanitizedReferrer('https://person.private.test/health?x=y'),'');
 });
@@ -35,7 +37,7 @@ const analyticsSource = await readFile(new URL('../src/services/analytics.js',im
 async function runtime({production=true,host='lurems.lat',blocked=false}={}) {
   const events=[],configs=[];
   const window={location:{hostname:host,href:'https://'+host+'/?utm_source=qa&utm_campaign=qa_analytics&email=private@example.test#anchor',pathname:'/'}};
-  const sandbox={...contract,window,document:{referrer:'https://www.google.com/search?q=private@example.test'},firebaseApp:{},isSupported:async()=>true,initializeAnalytics:(_app,c)=>{configs.push(c);if(blocked)throw Error('blocked');return {};},logEvent:(_a,name,params)=>events.push({name,params})};
+  const sandbox={...contract,URL,window,document:{referrer:'https://www.google.com/search?q=private@example.test'},firebaseApp:{},isSupported:async()=>true,initializeAnalytics:(_app,c)=>{configs.push(c);if(blocked)throw Error('blocked');return {};},logEvent:(_a,name,params)=>events.push({name,params})};
   vm.createContext(sandbox);
   vm.runInContext(analyticsSource.replace(/^import .*;$/gm,'').replaceAll('import.meta.env.PROD',String(production)).replaceAll('export ', '')+'\nthis.api={trackEvent,trackPageView};',sandbox);
   return {...sandbox.api,events,configs};

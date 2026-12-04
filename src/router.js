@@ -4,6 +4,7 @@ import { trackPageView } from "./services/analytics.js";
 
 const routes = [
   { path: "/", component: Home },
+  { path: "/para-psicologos", component: () => import("./pages/Psychologists.vue") },
   { path: "/:pathMatch(.*)*", redirect: "/" },
 ];
 
@@ -12,7 +13,7 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition;
-    if (to.hash) return { el: to.hash, behavior: "smooth" };
+    if (to.hash) return { el: to.hash, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" };
     return { top: 0 };
   },
 });

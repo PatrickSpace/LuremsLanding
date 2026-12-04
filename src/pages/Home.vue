@@ -53,38 +53,38 @@ const solutionCards = [
   {
     icon: Search,
     eyebrow: "Tu búsqueda",
-    title: "Habla con nuestra IA (Lurems) para encontrar tu psicolgo ideal",
+    title: "Habla con nuestra IA (Lurems) para encontrar tu psicólogo ideal",
     description:
-      "Tendrás una conversación empatica y podras expresarte con total libertad, sin prejuicios, sin juzgar, todo privado y confidencial.",
+      "Tendrás una conversación empática y podrás expresarte con total libertad, sin prejuicios, sin juzgar, todo privado y confidencial.",
   },
   {
     icon: ClipboardList,
-    eyebrow: "Tu psicologo ideal",
-    title: "Te brindamos opciones de psicolgos de forma personalizada para tí",
+    eyebrow: "Tu psicólogo ideal",
+    title: "Te brindamos opciones de psicólogos de forma personalizada para ti",
     description:
-      "Te ayudamos a conocer las mejores terapeutas para tí teniendo en cuenta tu situación y preferencias",
+      "Te ayudamos a conocer las mejores terapeutas para ti teniendo en cuenta tu situación y preferencias.",
   },
   {
     icon: HeartHandshake,
     eyebrow: "Tus herramientas",
     title: "Visualiza tu avance en la terapia y conserva lo trabajado",
     description:
-      "Podrás ver tu avance en terapia y acceder a las herramientas brindadas por tu terapeuta asi como un diario emocional privado para mejorar los resultados en tu terapia.",
+      "Podrás ver tu avance en terapia y acceder a las herramientas brindadas por tu terapeuta así como un diario emocional privado para mejorar los resultados en tu terapia.",
   },
 ];
 
 const flowSteps = [
   {
     icon: ClipboardList,
-    title: "Encuentra a tu psicologo ideal",
+    title: "Encuentra a tu psicólogo ideal",
     description:
-      "Nuestra IA Lurems te recomendará a los mejores psicólogos para tí, teniendo en cuenta tu situación y preferencias.",
+      "Nuestra IA Lurems te recomendará a los mejores psicólogos para ti, teniendo en cuenta tu situación y preferencias.",
   },
   {
     icon: Search,
     title: "Agenda tu primera cita",
     description:
-      "Tu elegiras el horario que mejor se adapte a tu disponibilidad y podrás agendar tu primera cita con tu psicólogo ideal.",
+      "Tú elegirás el horario que mejor se adapte a tu disponibilidad y podrás agendar tu primera cita con tu psicólogo ideal.",
   },
   {
     icon: CalendarDays,
@@ -96,7 +96,7 @@ const flowSteps = [
     icon: HeartHandshake,
     title: "Conservar lo trabajado",
     description:
-      "Registra tus aprendizajes en conjunto con tu terapeuta a traves de recursos personalizados y un diario emocional privado para mejorar los resultados en tu terapia.",
+      "Registra tus aprendizajes en conjunto con tu terapeuta a través de recursos personalizados y un diario emocional privado para mejorar los resultados en tu terapia.",
   },
 ];
 
@@ -175,7 +175,7 @@ const reassuranceItems = [
           <p
             class="mx-auto max-w-3xl text-lg text-muted-foreground leading-relaxed"
           >
-          Buscar un psicólogo puede traer más preguntas de las que esperabas. Nosotros te ayudamos a encontrar le mejor psicologo para ti.
+          Buscar un psicólogo puede traer más preguntas de las que esperabas. Nosotros te ayudamos a encontrar el mejor psicólogo para ti.
           </p>
         </div>
 
@@ -219,7 +219,7 @@ const reassuranceItems = [
           <h2
             class="text-4xl md:text-5xl font-bold text-foreground mt-2 mb-5 tracking-tight"
           >
-            ¿Como va a funcionar Lurems?
+            ¿Cómo va a funcionar Lurems?
           </h2>
           <p
             class="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"

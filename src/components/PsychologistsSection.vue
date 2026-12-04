@@ -38,6 +38,13 @@ const features = [
           <ArrowRight :size="16" :stroke-width="1.5" aria-hidden="true" />
         </button>
         <p id="psychologists-access-note" class="access-note">Únete a la lista de acceso temprano. Te avisaremos cuando puedas probar Lurems.</p>
+        <aside class="economic-summary" aria-labelledby="economic-title">
+          <h3 id="economic-title">Conoce el modelo para tu consulta.</h3>
+          <p class="economic-share">70&nbsp;% para ti.</p>
+          <p>30&nbsp;% para Lurems, en todas las sesiones. Pagos el día 15 y el último día de cada mes.</p>
+          <RouterLink to="/para-psicologos">Ver comisiones y simular mis ingresos</RouterLink>
+          <p class="access-note">Modelo previsto. La plataforma y sus herramientas están en desarrollo.</p>
+        </aside>
       </div>
 
       <div class="professional-features" aria-labelledby="professional-features-title">
@@ -60,6 +67,13 @@ const features = [
 </template>
 
 <style scoped>
+.economic-summary { margin-top:32px; padding:24px; border:1px solid var(--professional-border); border-radius:20px; background:var(--professional-subtle); }
+.economic-summary h3 { font-size:22px; }
+.economic-summary p { color:var(--professional-muted); font-size:14px; line-height:1.6; margin-bottom:16px; }
+.economic-summary .economic-share { font-size:36px; line-height:1.2; font-weight:700; color:var(--professional-active); }
+.economic-summary a { color:var(--professional-hover); font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+.economic-summary a:hover { color:var(--professional-active); }
+.economic-summary a:focus-visible { outline:3px solid var(--professional-active); outline-offset:4px; }
 /* Official professional color scale and shadow.s from the Brand System. */
 .psychologists-section {
   --professional-action: #6358B8;
