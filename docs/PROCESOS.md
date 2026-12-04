@@ -29,3 +29,9 @@ El frontend de Vercel no aísla los datos si apunta al Firebase real. Usa datos 
 - [Producción en Firebase Hosting](https://lurems.lat/). Verifícala solo después de publicar el SHA autorizado desde `producción`.
 - GitHub: [`main`](https://github.com/PatrickSpace/LuremsLanding/tree/main) y [`producción`](https://github.com/PatrickSpace/LuremsLanding/tree/producci%C3%B3n).
 - Para revisar la Landing, comprueba la portada y el formulario sin enviar datos por defecto. Las pruebas con un envío real requieren la autorización y los registros de QA descritos en la guía privada.
+
+## Registro de prueba excepcional: 4 de diciembre de 2026
+
+Patrick autorizó una prueba de principio a fin con un aviso visual. Primero se validó en el enlace estable de Vercel. Después se publicó solo el aviso «Prueba de incidencia · Landing» sobre la versión que ya servía Firebase Hosting en `lurems.lat`, sin promocionar `main` ni modificar la rama `producción`. Se conservaron los demás archivos y la configuración de Hosting. No hubo cambios de Functions, Firestore, permisos ni datos.
+
+Tras la validación de Patrick, se restauró la versión estable anterior y se verificó que el dominio público ya no servía el aviso. **Prueba cerrada.** Esto documenta una excepción puntual, no una autorización reutilizable. El flujo normal sigue siendo validar en Vercel desde `main` y publicar en Firebase desde `producción` solo la versión exacta aprobada. No promociones los avisos de prueba como parte de una entrega real.
