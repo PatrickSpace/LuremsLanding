@@ -35,3 +35,7 @@ El frontend de Vercel no aísla los datos si apunta al Firebase real. Usa datos 
 Patrick autorizó una prueba de principio a fin con un aviso visual. Primero se validó en el enlace estable de Vercel. Después se publicó solo el aviso «Prueba de incidencia · Landing» sobre la versión que ya servía Firebase Hosting en `lurems.lat`, sin promocionar `main` ni modificar la rama `producción`. Se conservaron los demás archivos y la configuración de Hosting. No hubo cambios de Functions, Firestore, permisos ni datos.
 
 Tras la validación de Patrick, se restauró la versión estable anterior y se verificó que el dominio público ya no servía el aviso. **Prueba cerrada.** Esto documenta una excepción puntual, no una autorización reutilizable. El flujo normal sigue siendo validar en Vercel desde `main` y publicar en Firebase desde `producción` solo la versión exacta aprobada. No promociones los avisos de prueba como parte de una entrega real.
+
+## Comprobación de rutas en Vercel
+
+Abre `/para-psicologos` directamente y recarga la página en el enlace estable de Vercel. La ruta debe abrir sin 404 y mostrar la página para profesionales. El rewrite de `vercel.json` solo aplica a Vercel; Firebase Hosting usa su configuración propia. Si se actualizan `main` y `producción` al mismo SHA, verifica primero que el despliegue de `main` haya tomado el enlace estable antes de avanzar `producción`.
