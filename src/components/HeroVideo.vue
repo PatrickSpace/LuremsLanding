@@ -234,6 +234,7 @@ onUnmounted(() => {
           <RouterLink to="/#como-funciona" data-analytics-cta="hero_how" data-analytics-placement="hero" class="video-hero__secondary">Ver cómo funciona <ArrowRight :size="17" /></RouterLink>
         </div>
         <p class="video-hero__note">Un primer paso, a tu ritmo.</p>
+        <p class="video-hero__note">Vista de prueba · Lurems Landing</p>
       </div>
 
       <div class="video-hero__footer">
