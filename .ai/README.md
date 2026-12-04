@@ -1,21 +1,16 @@
 # Guía de trabajo para la web pública de Lurems
 
-Esta carpeta organiza las responsabilidades de los chats de **LuremsLanding**. Los límites comunes se definen en [AGENTS.md](../AGENTS.md); el rol elegido se mantiene en cada conversación, nunca en un archivo compartido. Estas instrucciones son acuerdos de trabajo, no una configuración de permisos técnicos.
+Esta carpeta organiza las responsabilidades de los chats de **LuremsLanding**. Los límites comunes se definen en [AGENTS.md](../AGENTS.md); las responsabilidades se eligen según la etapa de la tarea. Estas instrucciones son acuerdos de trabajo, no una configuración de permisos técnicos.
 
 ## Cómo empezar
 
-1. Elige expresamente un único rol en el mensaje inicial. Sin elección, el chat debe preguntar y esperar antes de investigar o ejecutar trabajo.
-2. Indica el objetivo y cualquier decisión o autorización ya dada. Adjunta la especificación o el diseño aprobado si existen; no hay que repetir su aprobación.
-3. El chat confirma el rol y lee su archivo, el [flujo](./flujo-trabajo.md), el [contexto de la web](./contexto-web.md), [CONTEXTO_PROYECTO.md](../CONTEXTO_PROYECTO.md) y [SISTEMA_DISENO.md](../SISTEMA_DISENO.md).
-4. Trabaja dentro de ese alcance. Una petición de otra especialidad produce un encargo escrito; tú decides si abrir otro chat o solicitar un cambio explícito de rol en el actual.
-
-No es necesario pasar por todos los roles. Una corrección pequeña puede resolverse en desarrollo; una consulta de prioridades puede terminar en general. No se crean ni contactan otros chats automáticamente.
+Describe el resultado que buscas y las decisiones o autorizaciones existentes. El chat lee [Procesos de trabajo](../docs/PROCESOS.md), elige el proceso si el pedido es claro y consulta los roles solo cuando aporten al caso. No hace falta confirmar un rol antes de arrancar ni abrir un chat distinto para cada etapa. No se contacta a otros chats automáticamente.
 
 ## Mapa de documentos
 
 | Documento | Para qué sirve |
 | --- | --- |
-| [AGENTS.md](../AGENTS.md) | Selección de rol, límites comunes y reglas obligatorias de contexto y diseño |
+| [AGENTS.md](../AGENTS.md) | Selección de proceso, límites comunes y reglas obligatorias de contexto y diseño |
 | [Contexto web](./contexto-web.md) | Objetivos, separación web/app, evidencia y fuentes |
 | [Contexto del producto](../CONTEXTO_PROYECTO.md) | Estado real, públicos, comunicación, conversión y arquitectura observada |
 | [Sistema de diseño](../SISTEMA_DISENO.md) | Reglas locales del Brand System y revisión de cierre |
@@ -40,7 +35,7 @@ No es necesario pasar por todos los roles. Una corrección pequeña puede resolv
 | QA y auditoría | «Rol: QA y auditoría. Verifica el formulario en escritorio y móvil; reporta reproducción, evidencia e impacto sin corregir el producto.» |
 | Finanzas | «Rol: analista financiero. Compara escenarios de costo de hosting y servicios de la web, con fuentes y supuestos, sin contratar nada.» |
 
-Para cambiar de rol en la misma conversación: «Cambia este chat a desarrollador. Implementa la especificación aprobada que adjunto». La aprobación debe ser real; un ejemplo o plantilla no la concede.
+Para pedir una etapa distinta en la misma conversación: «Cambia este chat a desarrollador. Implementa la especificación aprobada que adjunto». La aprobación debe ser real; un ejemplo o plantilla no la concede.
 
 ## Plantillas
 
