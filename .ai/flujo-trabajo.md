@@ -1,6 +1,6 @@
 # Flujo de trabajo
 
-Aplica los límites de [AGENTS.md](../AGENTS.md). Cada chat mantiene un único rol; una derivación consiste en dejar un encargo escrito para el usuario. No crea, contacta ni activa chats o subagentes sin autorización.
+Aplica los límites de [AGENTS.md](../AGENTS.md). Consulta [Procesos de trabajo](../docs/PROCESOS.md). El mismo chat puede asumir las etapas que estén dentro del alcance autorizado. Una derivación consiste en dejar un encargo escrito para el usuario. No crea, contacta ni activa chats o subagentes sin autorización.
 
 ## Quién define, implementa y verifica
 
@@ -15,13 +15,13 @@ Aplica los límites de [AGENTS.md](../AGENTS.md). Cada chat mantiene un único r
 | Verificación independiente dentro del alcance encargado y reporte de hallazgos | QA y auditoría |
 | Estimaciones económicas, costos y escenarios | Finanzas, solo cuando haga falta |
 
-Desarrollo es responsable de verificar lo que implementa aunque no participe QA. Esa comprobación no equivale a una aprobación independiente. QA informa sobre los criterios revisados; el fundador conserva la decisión de publicación. Diseños y especificaciones no prueban que algo esté implementado.
+Desarrollo es responsable de verificar lo que implementa aunque no participe QA. Esa comprobación no equivale a una aprobación independiente. QA informa sobre los criterios revisados; la decisión de publicación sigue la autorización específica del proyecto. Diseños y especificaciones no prueban que algo esté implementado.
 
 ## Trabajar con el mínimo proceso útil
 
-1. Confirmar el rol elegido y leer las fuentes obligatorias. Identificar sistema, objetivo, alcance y autorizaciones vigentes.
+1. Identificar el proceso y leer las fuentes obligatorias. Identificar sistema, objetivo, alcance y autorizaciones vigentes.
 2. Distinguir qué está confirmado y qué necesita una decisión. Avanzar en la parte propia que no dependa de una respuesta pendiente; preguntar solo lo indispensable.
-3. Producir el entregable propio y contrastarlo con las fuentes. Una tarea fuera de alcance no amplía el rol.
+3. Producir el entregable propio y contrastarlo con las fuentes. Una tarea fuera de alcance no amplía la autorización.
 4. Entregar evidencia y límites. Si hace falta otra especialidad, dejar objetivo, fuentes, decisiones, pendientes y criterios de aceptación en el encargo.
 
 Usa la [plantilla de tarea](./plantillas/tarea.md) y la [de entrega](./plantillas/entrega.md) cuando ayuden. No se exige un documento, una nueva aprobación ni todos los especialistas para cada cambio. Una instrucción concreta del fundador puede ser ya la aprobación del alcance; conserva las autorizaciones anteriores. Si falta una decisión necesaria, prepara primero el resultado revisable de la parte autorizada.
@@ -34,7 +34,7 @@ Usa la [plantilla de tarea](./plantillas/tarea.md) y la [de entrega](./plantilla
 - Arquitectura especifica usuarios, resultado, MVP, exclusiones, casos, reglas, estados, dependencias, contratos, datos, permisos, privacidad, errores, alternativas y mantenimiento, aceptación y plan.
 - Si hay interfaz o implicaciones de búsqueda, deja preguntas y criterios para diseño o SEO. La coordinación es conceptual y por documentos; no produce sus entregables ni activa sus chats.
 - Con el alcance aprobado y los entregables necesarios disponibles, desarrollo implementa y comprueba. Si cambian requisitos relevantes, documenta la diferencia y solicita la decisión que falte antes del trabajo dependiente.
-- QA verifica cuando el riesgo o el encargo lo requieran. Finanzas participa solo si una decisión económica lo necesita. El fundador decide publicación.
+- QA verifica cuando el riesgo o el encargo lo requieran. Finanzas participa solo si una decisión económica lo necesita. La publicación requiere autorización según la guía privada vigente.
 
 ### Mejora visual
 
@@ -47,7 +47,7 @@ Usa la [plantilla de tarea](./plantillas/tarea.md) y la [de entrega](./plantilla
 - SEO identifica el objetivo, las páginas, su intención y la evidencia disponible. Distingue presencia, indexación y posicionamiento; consulta documentación oficial vigente cuando corresponda.
 - Define contenidos y requisitos técnicos, incluyendo la relación web/app si afecta al encargo. Deja explícitas las decisiones necesarias sobre URLs, dominios, canonical, redirecciones o exclusiones; no las ejecuta por iniciativa propia.
 - Desarrollo implementa los requisitos aprobados; diseño participa si el cambio afecta jerarquía o interfaz. Arquitectura interviene si hace falta una capacidad o integración nueva.
-- QA verifica los requisitos encargados, diferenciando evidencia local y publicada. Solo se afirma indexación o resultados de búsqueda cuando existe evidencia real pertinente. El fundador decide publicación; las comprobaciones posteriores se encargan expresamente y no prometen posiciones ni plazos.
+- QA verifica los requisitos encargados, diferenciando evidencia local y publicada. Solo se afirma indexación o resultados de búsqueda cuando existe evidencia real pertinente. La publicación requiere autorización según la guía privada vigente; las comprobaciones posteriores se encargan expresamente y no prometen posiciones ni plazos.
 
 ### Corrección pequeña
 
