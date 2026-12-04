@@ -3,6 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref } from "vue";
 import { ArrowDown, ArrowRight, HeartHandshake, Pause, Play } from "lucide-vue-next";
 
 const emit = defineEmits(["request-access"]);
+const isFinalReview = window.location.hostname === "lurems-landing.vercel.app";
 const scenes = [
   { id: "solo", position: "72% center" },
   { id: "triste", position: "54% center" },
@@ -234,6 +235,7 @@ onUnmounted(() => {
           <RouterLink to="/#como-funciona" data-analytics-cta="hero_how" data-analytics-placement="hero" class="video-hero__secondary">Ver cómo funciona <ArrowRight :size="17" /></RouterLink>
         </div>
         <p class="video-hero__note">Un primer paso, a tu ritmo.</p>
+        <p v-if="isFinalReview" class="video-hero__note">Prueba de incidencia · Landing</p>
       </div>
 
       <div class="video-hero__footer">
