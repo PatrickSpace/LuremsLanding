@@ -28,6 +28,13 @@ test('event allowlists reject arbitrary events/values and strip payload data', (
   assert.deepEqual(contract.eventParams('lead_form_error',{error_type:'validation',error_code:'invalid_fields',origen_formulario:'modal',error_fields:'email,secret,nombre,email'}),{error_type:'validation',error_code:'invalid_fields',error_fields:'nombre,email',origen_formulario:'modal'});
 });
 
+test('footer separates the professional overview from professional early-access clicks', () => {
+  assert.notEqual(contract.navigationCta('/#para-psicologos', true), contract.navigationCta('/para-psicologos#acceso', true));
+  assert.deepEqual(contract.eventParams('cta_click',{
+    cta_id:contract.navigationCta('/para-psicologos#acceso', true),placement:'footer'
+  }),{cta_id:'footer_psychologist_news',placement:'footer',target:'waitlist'});
+});
+
 test('backend errors are classified without provider messages/details', () => {
   const cases={'already-exists':['duplicate','already_exists'],'invalid-argument':['validation','invalid_argument'],unavailable:['connectivity','unavailable'],'deadline-exceeded':['connectivity','deadline_exceeded'],'permission-denied':['permissions','permission_denied'],'resource-exhausted':['limit','resource_exhausted'],internal:['internal','internal'],unknown:['internal','internal']};
   for(const [code,[error_type,error_code]] of Object.entries(cases)) assert.deepEqual(contract.classifiedError({code:'functions/'+code,message:'private@example.test',details:{secret:'x'}}),{error_type,error_code});
