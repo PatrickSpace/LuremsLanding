@@ -13,7 +13,7 @@ const productLinks = [
 
 const companyLinks = [
   { href: "/#waitlist-section", label: "Acceso temprano" },
-  { href: "/para-psicologos#acceso", label: "Novedades para psicólogos" },
+  { href: "/para-psicologos#calculadora", label: "Proyección de ingresos" },
 ];
 </script>
 

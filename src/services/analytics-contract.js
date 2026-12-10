@@ -29,10 +29,10 @@ export const ctas = {
   footer_professional: {target: 'psychologists', placements: ['footer']},
   footer_faq: {target: 'faq', placements: ['footer']},
   footer_access: {target: 'waitlist', placements: ['footer']},
-  footer_psychologist_news: {target: 'waitlist', placements: ['footer']},
+  footer_income_projection: {target: 'income_calculator', placements: ['footer']},
 };
 export function navigationCta(href, footer = false) {
-  return (footer ? {'/#como-funciona': 'footer_how', '/#para-psicologos': 'footer_professional', '/#preguntas': 'footer_faq', '/#waitlist-section': 'footer_access', '/para-psicologos#acceso': 'footer_psychologist_news'}
+  return (footer ? {'/#como-funciona': 'footer_how', '/#para-psicologos': 'footer_professional', '/#preguntas': 'footer_faq', '/#waitlist-section': 'footer_access', '/para-psicologos#calculadora': 'footer_income_projection'}
     : {'/#como-funciona': 'nav_how', '/#para-psicologos': 'nav_psychologists', '/#preguntas': 'nav_faq'})[href];
 }
 // Only named, non-personal campaigns are collected. Extend deliberately before a campaign.

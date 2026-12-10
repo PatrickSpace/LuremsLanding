@@ -28,11 +28,11 @@ test('event allowlists reject arbitrary events/values and strip payload data', (
   assert.deepEqual(contract.eventParams('lead_form_error',{error_type:'validation',error_code:'invalid_fields',origen_formulario:'modal',error_fields:'email,secret,nombre,email'}),{error_type:'validation',error_code:'invalid_fields',error_fields:'nombre,email',origen_formulario:'modal'});
 });
 
-test('footer separates the professional overview from professional early-access clicks', () => {
-  assert.notEqual(contract.navigationCta('/#para-psicologos', true), contract.navigationCta('/para-psicologos#acceso', true));
+test('footer separates the professional overview from professional income calculator clicks', () => {
+  assert.notEqual(contract.navigationCta('/#para-psicologos', true), contract.navigationCta('/para-psicologos#calculadora', true));
   assert.deepEqual(contract.eventParams('cta_click',{
-    cta_id:contract.navigationCta('/para-psicologos#acceso', true),placement:'footer'
-  }),{cta_id:'footer_psychologist_news',placement:'footer',target:'waitlist'});
+    cta_id:contract.navigationCta('/para-psicologos#calculadora', true),placement:'footer'
+  }),{cta_id:'footer_income_projection',placement:'footer',target:'income_calculator'});
 });
 
 test('backend errors are classified without provider messages/details', () => {
