@@ -1,20 +1,29 @@
 <script setup>
+import { ref } from "vue";
+import { whatsappContactUrl, whatsappNumberLabel } from "../services/whatsapp-contact.js";
 import { MessageCircle } from "lucide-vue-next";
+
+const tooltipDismissed = ref(false);
 </script>
 
 <template>
   <a
     class="whatsapp-button"
-    href="https://wa.me/51994875357"
+    :href="whatsappContactUrl"
+    :class="{ 'tooltip-dismissed': tooltipDismissed }"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Escríbenos por WhatsApp al +51 994 875 357 (abre en otra pestaña)"
-    title="Escríbenos por WhatsApp"
+    :aria-label="`Escríbenos por WhatsApp al ${whatsappNumberLabel} (abre en otra pestaña)`"
+    aria-describedby="whatsapp-tooltip"
+    @keydown.esc="tooltipDismissed = true"
+    @mouseenter="tooltipDismissed = false"
+    @focus="tooltipDismissed = false"
     data-analytics-contact="whatsapp"
     data-analytics-placement="floating"
   >
     <MessageCircle :size="24" :stroke-width="1.5" aria-hidden="true" />
-    <span>WhatsApp</span>
+    <span class="whatsapp-label">WhatsApp</span>
+    <span id="whatsapp-tooltip" class="whatsapp-tooltip" role="tooltip">Tienes alguna pregunta?</span>
   </a>
 </template>
 
@@ -51,12 +60,35 @@ import { MessageCircle } from "lucide-vue-next";
 }
 .whatsapp-button svg { flex-shrink: 0; }
 
+.whatsapp-tooltip {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  border-radius: var(--radius-action);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-brand-s);
+  line-height: 1.3;
+  visibility: hidden;
+}
+.whatsapp-button:not(.tooltip-dismissed):focus-visible .whatsapp-tooltip {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .whatsapp-button:not(.tooltip-dismissed):hover .whatsapp-tooltip {
+    visibility: visible;
+  }
+}
+
 @media (max-width: 767px) {
   .whatsapp-button {
     right: max(16px, env(safe-area-inset-right));
     bottom: calc(16px + env(safe-area-inset-bottom));
     padding: 16px;
   }
-  .whatsapp-button span { display: none; }
+  .whatsapp-label { display: none; }
 }
 </style>

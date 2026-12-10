@@ -1,4 +1,5 @@
 <script setup>
+import { whatsappContactUrl } from "../services/whatsapp-contact.js";
 import { navigationCta } from "../services/analytics-contract.js";
 import { ArrowUpRight } from "lucide-vue-next";
 
@@ -8,12 +9,12 @@ const showSocialLinks = false;
 const productLinks = [
   { href: "/#como-funciona", label: "Cómo funciona" },
   { href: "/#para-psicologos", label: "Para psicólogos" },
+  { href: "/para-psicologos#calculadora", label: "Proyección de ingresos" },
   { href: "/#preguntas", label: "Preguntas frecuentes" },
 ];
 
 const companyLinks = [
   { href: "/#waitlist-section", label: "Acceso temprano" },
-  { href: "/para-psicologos#calculadora", label: "Proyección de ingresos" },
 ];
 </script>
 
@@ -73,6 +74,12 @@ const companyLinks = [
                   {{ link.label }}
                   <ArrowUpRight :size="12" class="opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
                 </RouterLink>
+              </li>
+              <li>
+                <a :href="whatsappContactUrl" target="_blank" rel="noopener noreferrer" data-analytics-contact="whatsapp" data-analytics-placement="footer" class="text-sm text-white/50 hover:text-primary transition-colors cursor-pointer inline-flex items-center gap-1 group">
+                  WhatsApp
+                  <ArrowUpRight :size="12" aria-hidden="true" class="opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
+                </a>
               </li>
             </ul>
           </div>

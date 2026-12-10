@@ -1,6 +1,8 @@
 <script setup>
 import { ArrowRight, Mail, MessageCircle } from "lucide-vue-next";
 
+import { whatsappContactUrl, whatsappNumberLabel } from "../services/whatsapp-contact.js";
+
 const emit = defineEmits(["open-waitlist"]);
 </script>
 
@@ -23,9 +25,9 @@ const emit = defineEmits(["open-waitlist"]);
           <Mail :size="20" :stroke-width="1.5" aria-hidden="true" />
           <span>jplosta01@gmail.com</span>
         </a>
-        <a data-analytics-contact="whatsapp" data-analytics-placement="development" href="https://wa.me/51994875357" target="_blank" rel="noopener noreferrer">
+        <a data-analytics-contact="whatsapp" data-analytics-placement="development" :href="whatsappContactUrl" target="_blank" rel="noopener noreferrer">
           <MessageCircle :size="20" :stroke-width="1.5" aria-hidden="true" />
-          <span>WhatsApp · +51 994 875 357</span>
+          <span>WhatsApp · {{ whatsappNumberLabel }}</span>
         </a>
       </div>
     </div>
