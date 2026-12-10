@@ -81,6 +81,11 @@ const companyLinks = [
                   <ArrowUpRight :size="12" aria-hidden="true" class="opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
                 </a>
               </li>
+              <li>
+                <RouterLink to="/" class="text-sm text-white/50 hover:text-primary transition-colors">
+                  Hola soy un enlace
+                </RouterLink>
+              </li>
             </ul>
           </div>
 
